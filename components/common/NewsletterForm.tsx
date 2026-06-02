@@ -44,7 +44,7 @@ export function NewsletterForm() {
 
   return (
     <div className="space-y-3">
-      <form className="flex gap-2" onSubmit={onSubmit} suppressHydrationWarning>
+      <form className="flex flex-col gap-2 sm:flex-row" onSubmit={onSubmit} suppressHydrationWarning>
         <input
           type="email"
           name="email"
@@ -59,7 +59,7 @@ export function NewsletterForm() {
         <button
           type="submit"
           disabled={loading}
-          className="bg-[var(--color-accent-gold)] text-[var(--color-primary-navy)] px-8 py-4 rounded-sm font-bold uppercase tracking-widest text-xs flex items-center gap-2 hover:bg-white transition-all shadow-lg active:scale-95 disabled:opacity-60 disabled:pointer-events-none"
+          className="w-full sm:w-auto bg-[var(--color-accent-gold)] text-[var(--color-primary-navy)] px-8 py-4 rounded-sm font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-2 hover:bg-white transition-all shadow-lg active:scale-95 disabled:opacity-60 disabled:pointer-events-none"
           suppressHydrationWarning
         >
           {loading ? "Sending…" : "Subscribe"}
