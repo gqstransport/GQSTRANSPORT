@@ -2,6 +2,7 @@
   "nav": {
     "home": "الرئيسية",
     "aboutUs": "من نحن",
+    "brochure": "البروشور",
     "services": "خدماتنا",
     "fleetEquipment": "الأسطول والمعدات",
     "industries": "القطاعات",
@@ -14,8 +15,9 @@
     "companyShort": "GQS",
     "companyName": "مؤسسة جلف كواليتي ستروكتشرز",
     "tagline": "النقل الثقيل وتأجير الآليات",
-    "phone": "+91 97890 98633",
-    "email": "info@gqstransport.com",
+    "phone": "+966 561811920",
+    "phoneSecondary": "+971 544322076",
+    "email": "trade@gqstransport.com",
     "location": "الدمام، المملكة العربية السعودية",
     "openMenu": "فتح القائمة",
     "closeMenu": "إغلاق القائمة"

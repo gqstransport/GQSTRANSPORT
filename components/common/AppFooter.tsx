@@ -57,7 +57,7 @@ export async function AppFooter() {
                   Gulf Quality
                 </span>
                 <span className="font-heading text-[10px] sm:text-[11px] font-bold leading-none tracking-[0.25em] text-[var(--color-accent-gold)] transition-colors group-hover:text-white mt-1.5 uppercase">
-                  Structure Establishment
+                  Structure Est.
                 </span>
               </div>
             </Link>
@@ -131,17 +131,27 @@ export async function AppFooter() {
               <li className="flex items-start gap-4 group">
                 <MapPin className="h-5 w-5 shrink-0 text-[var(--color-accent-gold)] group-hover:scale-110 transition-transform" />
                 <span className="text-sm font-bold leading-relaxed text-white/50 group-hover:text-white transition-colors">
-                  Dammam, Kingdom of Saudi Arabia
+                  P.O.Box No : 25<br />
+                  Saad Bin Al Rabia Street<br />
+                  Jubail 35513 - KSA
                 </span>
               </li>
               <li className="flex items-center gap-4 group">
                 <Phone className="h-5 w-5 shrink-0 text-[var(--color-accent-gold)] group-hover:scale-110 transition-transform" />
-                <a
-                  href={phoneToTelHref(t("header.phone"))}
-                  className="text-sm font-bold text-white/50 transition-colors group-hover:text-white"
-                >
-                  {t("header.phone")}
-                </a>
+                <div className="flex flex-col gap-1.5">
+                  <a
+                    href={phoneToTelHref(t("header.phone"))}
+                    className="text-sm font-bold text-white/50 transition-colors group-hover:text-white"
+                  >
+                    {t("header.phone")}
+                  </a>
+                  <a
+                    href={phoneToTelHref(t("header.phoneSecondary"))}
+                    className="text-sm font-bold text-white/50 transition-colors group-hover:text-white"
+                  >
+                    {t("header.phoneSecondary")}
+                  </a>
+                </div>
               </li>
               <li className="flex items-center gap-4 group">
                 <Mail className="h-5 w-5 shrink-0 text-[var(--color-accent-gold)] group-hover:scale-110 transition-transform" />
@@ -154,7 +164,14 @@ export async function AppFooter() {
               </li>
               <li className="flex items-center gap-4 group">
                 <Globe className="h-5 w-5 shrink-0 text-[var(--color-accent-gold)] group-hover:scale-110 transition-transform" />
-                <span className="text-sm font-bold text-white/50 group-hover:text-white transition-colors">www.gqsksa.com</span>
+                <a
+                  href="https://www.gqstransport.com"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="text-sm font-bold text-white/50 group-hover:text-white transition-colors"
+                >
+                  www.gqstransport.com
+                </a>
               </li>
             </ul>
           </div>

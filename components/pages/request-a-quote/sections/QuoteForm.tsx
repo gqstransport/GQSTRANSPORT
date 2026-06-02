@@ -169,7 +169,7 @@ export function QuoteForm() {
                       autoComplete="tel"
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
-                      placeholder="+91 97890 98633"
+                      placeholder="+966 561811920"
                       className="w-full bg-gray-50 border border-gray-100 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-[var(--color-accent-gold)] transition-colors"
                     />
                   </div>

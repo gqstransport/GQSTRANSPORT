@@ -16,6 +16,13 @@ export async function ContactDetails() {
       color: "bg-[var(--color-surface-soft)] text-[var(--color-primary-navy)]"
     },
     {
+      icon: Phone,
+      label: "Phone Support",
+      value: t("phoneSecondary"),
+      href: phoneToTelHref(t("phoneSecondary")),
+      color: "bg-[var(--color-surface-soft)] text-[var(--color-primary-navy)]"
+    },
+    {
       icon: Mail,
       label: "Email Inquiry",
       value: t("email"),
@@ -36,7 +43,7 @@ export async function ContactDetails() {
     <section className="bg-white py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <StaggerContainer staggerDelay={0.1}>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6 lg:gap-8">
             {contactInfo.map((info, idx) => {
               const Icon = info.icon;
               return (

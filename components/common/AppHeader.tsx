@@ -35,12 +35,19 @@ export async function AppHeader() {
       <div className="border-b border-white/10 bg-[var(--color-ui-topbar)] text-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-2.5 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] font-medium text-white/85">
-            <a href={phoneToTelHref(th("phone"))} className="group flex items-center gap-2 transition hover:text-white">
-              <span className="flex h-7 w-7 items-center justify-center rounded-sm bg-[color-mix(in_srgb,var(--color-accent-gold)_25%,transparent)] text-[var(--color-accent-gold)] ring-1 ring-[var(--color-accent-gold)]/35 transition group-hover:bg-[var(--color-accent-gold)]/20">
+            <div className="group flex items-start gap-2 transition hover:text-white">
+              <span className="mt-0.5 flex h-7 w-7 items-center justify-center rounded-sm bg-[color-mix(in_srgb,var(--color-accent-gold)_25%,transparent)] text-[var(--color-accent-gold)] ring-1 ring-[var(--color-accent-gold)]/35 transition group-hover:bg-[var(--color-accent-gold)]/20">
                 <Phone className="h-3.5 w-3.5" aria-hidden strokeWidth={2} />
               </span>
-              <span className="tracking-wide">{th("phone")}</span>
-            </a>
+              <div className="flex flex-col leading-tight">
+                <a href={phoneToTelHref(th("phone"))} className="tracking-wide hover:text-white">
+                  {th("phone")}
+                </a>
+                <a href={phoneToTelHref(th("phoneSecondary"))} className="tracking-wide hover:text-white/95">
+                  {th("phoneSecondary")}
+                </a>
+              </div>
+            </div>
             <a href={`mailto:${th("email")}`} className="group hidden items-center gap-2 transition hover:text-white sm:flex">
               <span className="flex h-7 w-7 items-center justify-center rounded-sm bg-[color-mix(in_srgb,var(--color-accent-gold)_25%,transparent)] text-[var(--color-accent-gold)] ring-1 ring-[var(--color-accent-gold)]/35 transition group-hover:bg-[var(--color-accent-gold)]/20">
                 <Mail className="h-3.5 w-3.5" aria-hidden strokeWidth={2} />
@@ -80,7 +87,7 @@ export async function AppHeader() {
                 Gulf Quality
               </span>
               <span className="font-heading text-[9px] sm:text-[10px] font-bold leading-none tracking-[0.25em] text-[var(--color-accent-gold)] transition-colors group-hover:text-[var(--color-primary-navy)] mt-1 uppercase">
-                Structure Establishment
+                Structure Est.
               </span>
             </div>
           </Link>

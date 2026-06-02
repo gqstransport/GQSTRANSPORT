@@ -1,24 +1,26 @@
 {
   "nav": {
     "home": "Home",
-    "aboutUs": "About Us",
+    "aboutUs": "About",
+    "brochure": "Brochure",
     "services": "Services",
-    "fleetEquipment": "Fleet & Equipment",
+    "fleetEquipment": "Fleet",
     "industries": "Industries",
     "projects": "Projects",
     "blog": "Blog",
     "quality": "Quality",
     "safety": "Safety",
-    "contactUs": "Contact Us",
+    "contactUs": "Contact",
     "requestAQuote": "Request a Quote"
   },
   "header": {
     "companyShort": "GQS",
     "companyName": "Gulf Quality Structures Est.",
     "tagline": "Heavy transport & machinery rental",
-    "phone": "+91 97890 98633",
-    "email": "info@gqstransport.com",
-    "location": "Dammam, Saudi Arabia",
+    "phone": "+966 561811920",
+    "phoneSecondary": "+971 544322076",
+    "email": "trade@gqstransport.com",
+    "location": "Jubail 35513 - KSA",
     "openMenu": "Open menu",
     "closeMenu": "Close menu"
   },

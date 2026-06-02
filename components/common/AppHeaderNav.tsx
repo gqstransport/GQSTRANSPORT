@@ -21,6 +21,8 @@ type Props = {
   menuCloseLabel: string;
 };
 
+const BROCHURE_HREF = "/assets/GQSTransport%20Brochure.pdf";
+
 function isRouteActive(pathname: string | null, href: string) {
   const p = pathname ?? "/";
   if (href === "/") return p === "/" || p === "";
@@ -30,6 +32,23 @@ function isRouteActive(pathname: string | null, href: string) {
 function isDropdownActive(pathname: string | null, d: ResolvedNavDropdown) {
   if (isRouteActive(pathname, d.indexHref)) return true;
   return d.items.some((item) => isRouteActive(pathname, item.href));
+}
+
+function isPdfAssetHref(href: string) {
+  return href.startsWith("/assets/") && href.toLowerCase().endsWith(".pdf");
+}
+
+function openPdfAndDownload(href: string) {
+  // One click: open in new tab AND start download.
+  // Some browsers may still prefer one behavior over the other depending on settings.
+  window.open(href, "_blank", "noopener,noreferrer");
+  const a = document.createElement("a");
+  a.href = href;
+  a.download = href.split("/").pop() ?? "brochure.pdf";
+  a.rel = "noopener noreferrer";
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
 }
 
 export function AppHeaderNav({ sections, quoteLabel, brand, menuOpenLabel, menuCloseLabel }: Props) {
@@ -86,26 +105,54 @@ export function AppHeaderNav({ sections, quoteLabel, brand, menuOpenLabel, menuC
           {sections.map((section) => {
             if (section.kind === "link") {
               const active = isRouteActive(pathname, section.href);
+              const isPdf = isPdfAssetHref(section.href);
               return (
-                <Link
-                  key={section.href}
-                  href={section.href}
-                  className={cn(
-                    "group relative px-2 py-2 text-[10px] font-semibold uppercase tracking-[0.1em] transition-colors xl:px-2.5 xl:text-[11px] xl:tracking-[0.12em]",
-                    active
-                      ? "text-[var(--color-primary-navy)]"
-                      : "text-[var(--color-text-muted)] hover:text-[var(--color-primary-navy)]",
-                  )}
-                >
-                  {section.label}
-                  <span
+                isPdf ? (
+                  <a
+                    key={section.href}
+                    href={section.href}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    download
+                    onClick={(e) => {
+                      e.preventDefault();
+                      openPdfAndDownload(section.href);
+                    }}
                     className={cn(
-                      "absolute inset-x-1.5 bottom-0 h-[3px] rounded-t-sm bg-[var(--color-accent-gold)] transition-opacity duration-200",
-                      active ? "opacity-100" : "opacity-0 group-hover:opacity-50",
+                      "group relative px-2 py-2 text-[10px] font-semibold uppercase tracking-[0.1em] transition-colors xl:px-2.5 xl:text-[11px] xl:tracking-[0.12em]",
+                      "text-[var(--color-text-muted)] hover:text-[var(--color-primary-navy)]",
                     )}
-                    aria-hidden
-                  />
-                </Link>
+                  >
+                    {section.label}
+                    <span
+                      className={cn(
+                        "absolute inset-x-1.5 bottom-0 h-[3px] rounded-t-sm bg-[var(--color-accent-gold)] transition-opacity duration-200",
+                        "opacity-0 group-hover:opacity-50",
+                      )}
+                      aria-hidden
+                    />
+                  </a>
+                ) : (
+                  <Link
+                    key={section.href}
+                    href={section.href}
+                    className={cn(
+                      "group relative px-2 py-2 text-[10px] font-semibold uppercase tracking-[0.1em] transition-colors xl:px-2.5 xl:text-[11px] xl:tracking-[0.12em]",
+                      active
+                        ? "text-[var(--color-primary-navy)]"
+                        : "text-[var(--color-text-muted)] hover:text-[var(--color-primary-navy)]",
+                    )}
+                  >
+                    {section.label}
+                    <span
+                      className={cn(
+                        "absolute inset-x-1.5 bottom-0 h-[3px] rounded-t-sm bg-[var(--color-accent-gold)] transition-opacity duration-200",
+                        active ? "opacity-100" : "opacity-0 group-hover:opacity-50",
+                      )}
+                      aria-hidden
+                    />
+                  </Link>
+                )
               );
             }
 
@@ -193,6 +240,13 @@ export function AppHeaderNav({ sections, quoteLabel, brand, menuOpenLabel, menuC
         </nav>
 
         <div className="hidden items-center gap-3 lg:flex">
+          <button
+            type="button"
+            onClick={() => openPdfAndDownload(BROCHURE_HREF)}
+            className="inline-flex items-center justify-center rounded-sm border border-[color-mix(in_srgb,var(--color-primary-navy)_16%,transparent)] bg-white px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--color-primary-navy)] shadow-sm transition hover:border-[var(--color-accent-gold)] hover:bg-[color-mix(in_srgb,var(--color-accent-gold)_10%,white)] active:scale-[0.98] xl:px-5 xl:text-[11px] xl:tracking-[0.14em]"
+          >
+            Brochure
+          </button>
           <Link
             href="/request-a-quote"
             className="inline-flex items-center justify-center rounded-sm bg-[var(--color-accent-gold)] px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--color-primary-navy)] shadow-sm transition hover:brightness-105 active:scale-[0.98] xl:px-5 xl:text-[11px] xl:tracking-[0.14em]"
@@ -264,20 +318,42 @@ export function AppHeaderNav({ sections, quoteLabel, brand, menuOpenLabel, menuC
             {sections.map((section) => {
               if (section.kind === "link") {
                 const active = isRouteActive(pathname, section.href);
+                const isPdf = isPdfAssetHref(section.href);
                 return (
-                  <Link
-                    key={section.href}
-                    href={section.href}
-                    onClick={() => setMobileOpen(false)}
-                    className={cn(
-                      "rounded-sm px-3 py-3 text-sm font-semibold uppercase tracking-wide transition-colors",
-                      active
-                        ? "bg-[color-mix(in_srgb,var(--color-accent-gold)_22%,transparent)] text-[var(--color-primary-navy)]"
-                        : "text-[var(--color-text-muted)] hover:bg-black/[0.04] hover:text-[var(--color-primary-navy)]",
-                    )}
-                  >
-                    {section.label}
-                  </Link>
+                  isPdf ? (
+                    <a
+                      key={section.href}
+                      href={section.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      download
+                      onClick={(e) => {
+                        e.preventDefault();
+                        setMobileOpen(false);
+                        openPdfAndDownload(section.href);
+                      }}
+                      className={cn(
+                        "rounded-sm px-3 py-3 text-sm font-semibold uppercase tracking-wide transition-colors",
+                        "text-[var(--color-text-muted)] hover:bg-black/[0.04] hover:text-[var(--color-primary-navy)]",
+                      )}
+                    >
+                      {section.label}
+                    </a>
+                  ) : (
+                    <Link
+                      key={section.href}
+                      href={section.href}
+                      onClick={() => setMobileOpen(false)}
+                      className={cn(
+                        "rounded-sm px-3 py-3 text-sm font-semibold uppercase tracking-wide transition-colors",
+                        active
+                          ? "bg-[color-mix(in_srgb,var(--color-accent-gold)_22%,transparent)] text-[var(--color-primary-navy)]"
+                          : "text-[var(--color-text-muted)] hover:bg-black/[0.04] hover:text-[var(--color-primary-navy)]",
+                      )}
+                    >
+                      {section.label}
+                    </Link>
+                  )
                 );
               }
 
@@ -336,7 +412,17 @@ export function AppHeaderNav({ sections, quoteLabel, brand, menuOpenLabel, menuC
             })}
           </nav>
 
-          <div className="border-t border-black/5 p-4">
+          <div className="border-t border-black/5 p-4 space-y-3">
+            <button
+              type="button"
+              onClick={() => {
+                setMobileOpen(false);
+                openPdfAndDownload(BROCHURE_HREF);
+              }}
+              className="flex w-full items-center justify-center rounded-sm border border-black/10 bg-white py-3.5 text-sm font-bold uppercase tracking-wide text-[var(--color-primary-navy)] shadow-sm transition hover:border-[var(--color-accent-gold)] hover:bg-black/[0.02]"
+            >
+              Brochure
+            </button>
             <Link
               href="/request-a-quote"
               onClick={() => setMobileOpen(false)}

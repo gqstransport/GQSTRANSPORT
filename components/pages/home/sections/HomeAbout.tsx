@@ -2,12 +2,14 @@ import { getTranslations } from "next-intl/server";
 import { Link } from "@/i18n/navigation";
 import Image from "next/image";
 import { Reveal } from "@/components/ui/motion-reveal";
+import { HomeAboutScrollModal } from "@/components/common/HomeAboutScrollModal";
 
 export async function HomeAbout() {
   const t = await getTranslations("pages.home.aboutUs");
 
   return (
-    <section className="bg-white py-24 lg:py-32 overflow-hidden">
+    <section id="home-about" className="bg-white py-24 lg:py-32 overflow-hidden">
+      <HomeAboutScrollModal targetSectionId="home-about" />
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-center">
           <Reveal direction="left">

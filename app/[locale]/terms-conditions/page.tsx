@@ -133,7 +133,7 @@ export default function TermsConditionsPage() {
           <div className="bg-[var(--color-surface-soft)] p-8 rounded-sm text-center">
             <h3 className="font-heading text-2xl font-black uppercase text-[var(--color-primary-navy)] mb-4">Company Details</h3>
             <p className="text-lg font-bold text-[var(--color-accent-gold)] mb-2">Gulf Quality Structure Est.</p>
-            <p className="text-gray-600 mb-2">Dammam – Kingdom of Saudi Arabia</p>
+            <p className="text-gray-600 mb-2">P.O.Box No : 25, Saad Bin Al Rabia Street, Jubail 35513 - KSA</p>
             <div className="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-8 mt-6">
               <span className="flex items-center gap-2 text-gray-700 font-medium">
                 📧 trade@gqstransport.com
@@ -144,7 +144,7 @@ export default function TermsConditionsPage() {
             </div>
             <div className="flex flex-col sm:flex-row justify-center items-center gap-4 sm:gap-8 mt-4">
               <span className="flex items-center gap-2 text-gray-700 font-medium">
-                📞 +91 97890 98633
+                📞 +966 561811920 / +971 544322076
               </span>
             </div>
             <p className="mt-8 text-xl font-heading font-black italic text-[var(--color-primary-navy)] tracking-wide">
