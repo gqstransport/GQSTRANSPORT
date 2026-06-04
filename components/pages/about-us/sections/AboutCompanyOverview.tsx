@@ -54,13 +54,13 @@ export async function AboutCompanyOverview() {
                   height={800}
                   className="w-full h-auto object-contain"
                 />
-                
+
                 {/* Text overlaid on the grey image gap */}
-                <div className="absolute bottom-0 left-0 right-0 h-[45%] flex items-center justify-center p-8 text-center pointer-events-none">
+                {/* <div className="absolute bottom-0 left-0 right-0 h-[45%] flex items-center justify-center p-8 text-center pointer-events-none">
                   <h3 className="text-primary font-black text-3xl sm:text-4xl lg:text-5xl uppercase tracking-widest leading-snug drop-shadow-sm">
                     Excellence In <br/> Heavy Transport
                   </h3>
-                </div>
+                </div> */}
               </div>
               {/* Decorative elements */}
               <div className="absolute -top-6 -right-6 w-32 h-32 border-t-4 border-r-4 border-accent/20" />
