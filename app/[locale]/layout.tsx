@@ -75,7 +75,7 @@ export default async function LocaleLayout({ children, params }: Props) {
   return (
     <html lang={locale} dir={isArabic ? "rtl" : "ltr"} suppressHydrationWarning>
       <body
-        className={`${fontVariables} min-h-dvh bg-[var(--color-surface-soft)] text-[var(--color-text-primary)] antialiased`}
+        className={`${fontVariables} min-h-dvh bg-surface-soft text-foreground antialiased`}
       >
         <GlobalContextProvider>
           <LoaderController />

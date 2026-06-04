@@ -53,13 +53,13 @@ export function NewsletterForm() {
           onChange={(e) => setEmail(e.target.value)}
           placeholder="Enter your email"
           disabled={loading}
-          className="flex-1 bg-white/5 border border-white/10 rounded-sm px-6 py-4 text-sm focus:outline-none focus:border-[var(--color-accent-gold)] transition-colors disabled:opacity-60"
+          className="flex-1 bg-white/5 border border-white/10 rounded-sm px-6 py-4 text-sm focus:outline-none focus:border-accent transition-colors disabled:opacity-60"
           suppressHydrationWarning
         />
         <button
           type="submit"
           disabled={loading}
-          className="w-full sm:w-auto bg-[var(--color-accent-gold)] text-[var(--color-primary-navy)] px-8 py-4 rounded-sm font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-2 hover:bg-white transition-all shadow-lg active:scale-95 disabled:opacity-60 disabled:pointer-events-none"
+          className="w-full sm:w-auto bg-accent text-primary px-8 py-4 rounded-sm font-bold uppercase tracking-widest text-xs flex items-center justify-center gap-2 hover:bg-white transition-all shadow-lg active:scale-95 disabled:opacity-60 disabled:pointer-events-none"
           suppressHydrationWarning
         >
           {loading ? "Sending…" : "Subscribe"}
@@ -67,7 +67,7 @@ export function NewsletterForm() {
         </button>
       </form>
       {success && (
-        <p className="text-sm text-[var(--color-accent-gold)] font-medium">
+        <p className="text-sm text-accent font-medium">
           Thanks — check your inbox to confirm your subscription.
         </p>
       )}

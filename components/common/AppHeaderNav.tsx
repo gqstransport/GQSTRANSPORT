@@ -120,13 +120,13 @@ export function AppHeaderNav({ sections, quoteLabel, brand, menuOpenLabel, menuC
                     }}
                     className={cn(
                       "group relative px-2 py-2 text-[10px] font-semibold uppercase tracking-[0.1em] transition-colors xl:px-2.5 xl:text-[11px] xl:tracking-[0.12em]",
-                      "text-[var(--color-text-muted)] hover:text-[var(--color-primary-navy)]",
+                      "text-muted-foreground hover:text-primary",
                     )}
                   >
                     {section.label}
                     <span
                       className={cn(
-                        "absolute inset-x-1.5 bottom-0 h-[3px] rounded-t-sm bg-[var(--color-accent-gold)] transition-opacity duration-200",
+                        "absolute inset-x-1.5 bottom-0 h-[3px] rounded-t-sm bg-accent transition-opacity duration-200",
                         "opacity-0 group-hover:opacity-50",
                       )}
                       aria-hidden
@@ -139,14 +139,14 @@ export function AppHeaderNav({ sections, quoteLabel, brand, menuOpenLabel, menuC
                     className={cn(
                       "group relative px-2 py-2 text-[10px] font-semibold uppercase tracking-[0.1em] transition-colors xl:px-2.5 xl:text-[11px] xl:tracking-[0.12em]",
                       active
-                        ? "text-[var(--color-primary-navy)]"
-                        : "text-[var(--color-text-muted)] hover:text-[var(--color-primary-navy)]",
+                        ? "text-primary"
+                        : "text-muted-foreground hover:text-primary",
                     )}
                   >
                     {section.label}
                     <span
                       className={cn(
-                        "absolute inset-x-1.5 bottom-0 h-[3px] rounded-t-sm bg-[var(--color-accent-gold)] transition-opacity duration-200",
+                        "absolute inset-x-1.5 bottom-0 h-[3px] rounded-t-sm bg-accent transition-opacity duration-200",
                         active ? "opacity-100" : "opacity-0 group-hover:opacity-50",
                       )}
                       aria-hidden
@@ -168,8 +168,8 @@ export function AppHeaderNav({ sections, quoteLabel, brand, menuOpenLabel, menuC
                   className={cn(
                     "group flex items-center gap-0.5 px-2 py-2 text-[10px] font-semibold uppercase tracking-[0.1em] transition-colors xl:gap-1 xl:px-2.5 xl:text-[11px] xl:tracking-[0.12em]",
                     active || panelOpen
-                      ? "text-[var(--color-primary-navy)]"
-                      : "text-[var(--color-text-muted)] hover:text-[var(--color-primary-navy)]",
+                      ? "text-primary"
+                      : "text-muted-foreground hover:text-primary",
                   )}
                   aria-expanded={panelOpen}
                   aria-haspopup="true"
@@ -181,7 +181,7 @@ export function AppHeaderNav({ sections, quoteLabel, brand, menuOpenLabel, menuC
                     {d.label}
                     <span
                       className={cn(
-                        "absolute inset-x-0 -bottom-0.5 h-[3px] rounded-t-sm bg-[var(--color-accent-gold)] transition-opacity duration-200",
+                        "absolute inset-x-0 -bottom-0.5 h-[3px] rounded-t-sm bg-accent transition-opacity duration-200",
                         active ? "opacity-100" : "opacity-0 group-hover:opacity-50",
                       )}
                       aria-hidden
@@ -189,7 +189,7 @@ export function AppHeaderNav({ sections, quoteLabel, brand, menuOpenLabel, menuC
                   </span>
                   <ChevronDown
                     className={cn(
-                      "h-3.5 w-3.5 shrink-0 text-[var(--color-accent-gold)] transition-transform duration-200",
+                      "h-3.5 w-3.5 shrink-0 text-accent transition-transform duration-200",
                       panelOpen && "rotate-180",
                     )}
                     aria-hidden
@@ -201,11 +201,11 @@ export function AppHeaderNav({ sections, quoteLabel, brand, menuOpenLabel, menuC
                     id={`nav-panel-${d.id}`}
                     role="region"
                     aria-labelledby={`nav-trigger-${d.id}`}
-                    className="absolute start-0 top-full z-50 mt-1.5 min-w-[13.5rem] max-w-[min(calc(100vw-2rem),20rem)] overflow-hidden rounded-sm border border-black/8 bg-[var(--color-surface-card)] py-1.5 shadow-xl ring-1 ring-black/[0.03]"
+                    className="absolute inset-s-0 top-full z-50 mt-1.5 min-w-54 max-w-[min(calc(100vw-2rem),20rem)] overflow-hidden rounded-sm border border-black/8 bg-card py-1.5 shadow-xl ring-1 ring-black/[0.03]"
                   >
                     <Link
                       href={d.indexHref}
-                      className="block px-4 py-2.5 text-[11px] font-bold uppercase tracking-wide text-[var(--color-primary-navy)] transition hover:bg-[color-mix(in_srgb,var(--color-accent-gold)_14%,transparent)]"
+                      className="block px-4 py-2.5 text-[11px] font-bold uppercase tracking-wide text-primary transition hover:bg-accent/14"
                       onClick={() => setOpenDropdownId(null)}
                     >
                       {d.indexLabel}
@@ -221,8 +221,8 @@ export function AppHeaderNav({ sections, quoteLabel, brand, menuOpenLabel, menuC
                               className={cn(
                                 "block px-4 py-2 text-[11px] font-medium leading-snug tracking-wide transition-colors",
                                 itemActive
-                                  ? "bg-[color-mix(in_srgb,var(--color-accent-gold)_18%,transparent)] text-[var(--color-primary-navy)]"
-                                  : "text-[var(--color-text-muted)] hover:bg-black/[0.04] hover:text-[var(--color-primary-navy)]",
+                                  ? "bg-accent/18 text-primary"
+                                  : "text-muted-foreground hover:bg-black/[0.04] hover:text-primary",
                               )}
                               onClick={() => setOpenDropdownId(null)}
                             >
@@ -243,13 +243,13 @@ export function AppHeaderNav({ sections, quoteLabel, brand, menuOpenLabel, menuC
           <button
             type="button"
             onClick={() => openPdfAndDownload(BROCHURE_HREF)}
-            className="inline-flex items-center justify-center rounded-sm border border-[color-mix(in_srgb,var(--color-primary-navy)_16%,transparent)] bg-white px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--color-primary-navy)] shadow-sm transition hover:border-[var(--color-accent-gold)] hover:bg-[color-mix(in_srgb,var(--color-accent-gold)_10%,white)] active:scale-[0.98] xl:px-5 xl:text-[11px] xl:tracking-[0.14em]"
+            className="inline-flex items-center justify-center rounded-sm border border-primary/16 bg-white px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.12em] text-primary shadow-sm transition hover:border-accent hover:bg-accent/10 active:scale-[0.98] xl:px-5 xl:text-[11px] xl:tracking-[0.14em]"
           >
             Brochure
           </button>
           <Link
             href="/request-a-quote"
-            className="inline-flex items-center justify-center rounded-sm bg-[var(--color-accent-gold)] px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.12em] text-[var(--color-primary-navy)] shadow-sm transition hover:brightness-105 active:scale-[0.98] xl:px-5 xl:text-[11px] xl:tracking-[0.14em]"
+            className="inline-flex items-center justify-center rounded-sm bg-accent px-4 py-2.5 text-[10px] font-bold uppercase tracking-[0.12em] text-primary shadow-sm transition hover:brightness-105 active:scale-[0.98] xl:px-5 xl:text-[11px] xl:tracking-[0.14em]"
           >
             {quoteLabel}
           </Link>
@@ -257,7 +257,7 @@ export function AppHeaderNav({ sections, quoteLabel, brand, menuOpenLabel, menuC
 
         <button
           type="button"
-          className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-[color-mix(in_srgb,var(--color-primary-navy)_12%,transparent)] text-[var(--color-primary-navy)] transition hover:border-[var(--color-accent-gold)] hover:bg-[color-mix(in_srgb,var(--color-accent-gold)_12%,transparent)] lg:hidden"
+          className="inline-flex h-11 w-11 items-center justify-center rounded-sm border border-primary/12 text-primary transition hover:border-accent hover:bg-accent/12 lg:hidden"
           aria-expanded={mobileOpen}
           aria-controls="mobile-primary-nav"
           onClick={() => setMobileOpen(true)}
@@ -273,14 +273,14 @@ export function AppHeaderNav({ sections, quoteLabel, brand, menuOpenLabel, menuC
         aria-modal="true"
         aria-hidden={!mobileOpen}
         className={cn(
-          "fixed inset-0 z-[100] bg-[color-mix(in_srgb,var(--color-primary-navy)_55%,black)] backdrop-blur-sm transition-opacity duration-300 lg:hidden",
+          "fixed inset-0 z-[100] bg-primary/70 backdrop-blur-sm transition-opacity duration-300 lg:hidden",
           mobileOpen ? "pointer-events-auto opacity-100" : "pointer-events-none opacity-0",
         )}
       >
         <button type="button" className="absolute inset-0 cursor-default" aria-label={menuCloseLabel} onClick={() => setMobileOpen(false)} />
         <div
           className={cn(
-            "absolute inset-y-0 z-[1] flex w-[min(100%,22rem)] max-w-full flex-col bg-[var(--color-surface-card)] shadow-2xl transition-transform duration-300 ease-out start-0",
+            "absolute inset-y-0 z-[1] flex w-[min(100%,22rem)] max-w-full flex-col bg-card shadow-2xl transition-transform duration-300 ease-out start-0",
             mobileOpen ? "translate-x-0" : "ltr:-translate-x-full rtl:translate-x-full",
           )}
         >
@@ -296,17 +296,17 @@ export function AppHeaderNav({ sections, quoteLabel, brand, menuOpenLabel, menuC
                 />
               </div>
               <div className="flex flex-col text-start select-none">
-                <span className="font-heading text-sm sm:text-base font-black leading-none tracking-tight text-[var(--color-primary-navy)] transition-colors group-hover:text-[var(--color-accent-gold)] uppercase">
+                <span className="font-heading text-sm sm:text-base font-black leading-none tracking-tight text-primary transition-colors group-hover:text-accent uppercase">
                   Gulf Quality
                 </span>
-                <span className="font-heading text-[8px] sm:text-[9px] font-bold leading-none tracking-[0.24em] text-[var(--color-accent-gold)] transition-colors group-hover:text-[var(--color-primary-navy)] mt-1 uppercase">
+                <span className="font-heading text-[8px] sm:text-[9px] font-bold leading-none tracking-[0.24em] text-accent transition-colors group-hover:text-primary mt-1 uppercase">
                   Structure
                 </span>
               </div>
             </Link>
             <button
               type="button"
-              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm text-[var(--color-primary-navy)] transition hover:bg-black/5"
+              className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-sm text-primary transition hover:bg-black/5"
               onClick={() => setMobileOpen(false)}
             >
               <X className="h-5 w-5" aria-hidden />
@@ -334,7 +334,7 @@ export function AppHeaderNav({ sections, quoteLabel, brand, menuOpenLabel, menuC
                       }}
                       className={cn(
                         "rounded-sm px-3 py-3 text-sm font-semibold uppercase tracking-wide transition-colors",
-                        "text-[var(--color-text-muted)] hover:bg-black/[0.04] hover:text-[var(--color-primary-navy)]",
+                        "text-muted-foreground hover:bg-black/[0.04] hover:text-primary",
                       )}
                     >
                       {section.label}
@@ -347,8 +347,8 @@ export function AppHeaderNav({ sections, quoteLabel, brand, menuOpenLabel, menuC
                       className={cn(
                         "rounded-sm px-3 py-3 text-sm font-semibold uppercase tracking-wide transition-colors",
                         active
-                          ? "bg-[color-mix(in_srgb,var(--color-accent-gold)_22%,transparent)] text-[var(--color-primary-navy)]"
-                          : "text-[var(--color-text-muted)] hover:bg-black/[0.04] hover:text-[var(--color-primary-navy)]",
+                          ? "bg-accent/22 text-primary"
+                          : "text-muted-foreground hover:bg-black/[0.04] hover:text-primary",
                       )}
                     >
                       {section.label}
@@ -362,29 +362,29 @@ export function AppHeaderNav({ sections, quoteLabel, brand, menuOpenLabel, menuC
               const active = isDropdownActive(pathname, d);
 
               return (
-                <div key={d.id} className="rounded-sm border border-black/[0.06] bg-[color-mix(in_srgb,var(--color-surface-soft)_80%,white)]">
+                <div key={d.id} className="rounded-sm border border-black/[0.06] bg-surface-soft/80">
                   <button
                     type="button"
                     className={cn(
                       "flex w-full items-center justify-between gap-2 px-3 py-3 text-start text-sm font-semibold uppercase tracking-wide transition-colors",
-                      active ? "text-[var(--color-primary-navy)]" : "text-[var(--color-text-muted)]",
+                      active ? "text-primary" : "text-muted-foreground",
                     )}
                     aria-expanded={expanded}
                     onClick={() => setMobileAccordionId((cur) => (cur === d.id ? null : d.id))}
                   >
                     {d.label}
-                    <ChevronDown className={cn("h-4 w-4 shrink-0 text-[var(--color-accent-gold)] transition-transform", expanded && "rotate-180")} />
+                    <ChevronDown className={cn("h-4 w-4 shrink-0 text-accent transition-transform", expanded && "rotate-180")} />
                   </button>
                   {expanded ? (
                     <div className="border-t border-black/6 px-2 pb-2 pt-0">
                       <Link
                         href={d.indexHref}
                         onClick={() => setMobileOpen(false)}
-                        className="block rounded-sm px-3 py-2 text-xs font-bold uppercase tracking-wide text-[var(--color-primary-navy)] hover:bg-black/[0.04]"
+                        className="block rounded-sm px-3 py-2 text-xs font-bold uppercase tracking-wide text-primary hover:bg-black/[0.04]"
                       >
                         {d.indexLabel}
                       </Link>
-                      <ul className="mt-1 space-y-0.5 border-s-2 border-[var(--color-accent-gold)] ps-2">
+                      <ul className="mt-1 space-y-0.5 border-s-2 border-accent ps-2">
                         {d.items.map((item) => {
                           const itemActive = isRouteActive(pathname, item.href);
                           return (
@@ -395,8 +395,8 @@ export function AppHeaderNav({ sections, quoteLabel, brand, menuOpenLabel, menuC
                                 className={cn(
                                   "block rounded-sm px-2 py-2 text-xs font-medium leading-snug transition-colors",
                                   itemActive
-                                    ? "bg-[color-mix(in_srgb,var(--color-accent-gold)_18%,transparent)] text-[var(--color-primary-navy)]"
-                                    : "text-[var(--color-text-muted)] hover:bg-black/[0.04] hover:text-[var(--color-primary-navy)]",
+                                    ? "bg-accent/18 text-primary"
+                                    : "text-muted-foreground hover:bg-black/[0.04] hover:text-primary",
                                 )}
                               >
                                 {item.label}
@@ -419,14 +419,14 @@ export function AppHeaderNav({ sections, quoteLabel, brand, menuOpenLabel, menuC
                 setMobileOpen(false);
                 openPdfAndDownload(BROCHURE_HREF);
               }}
-              className="flex w-full items-center justify-center rounded-sm border border-black/10 bg-white py-3.5 text-sm font-bold uppercase tracking-wide text-[var(--color-primary-navy)] shadow-sm transition hover:border-[var(--color-accent-gold)] hover:bg-black/[0.02]"
+              className="flex w-full items-center justify-center rounded-sm border border-black/10 bg-white py-3.5 text-sm font-bold uppercase tracking-wide text-primary shadow-sm transition hover:border-accent hover:bg-black/[0.02]"
             >
               Brochure
             </button>
             <Link
               href="/request-a-quote"
               onClick={() => setMobileOpen(false)}
-              className="flex w-full items-center justify-center rounded-sm bg-[var(--color-accent-gold)] py-3.5 text-sm font-bold uppercase tracking-wide text-[var(--color-primary-navy)] shadow-sm transition hover:brightness-105"
+              className="flex w-full items-center justify-center rounded-sm bg-accent py-3.5 text-sm font-bold uppercase tracking-wide text-primary shadow-sm transition hover:brightness-105"
             >
               {quoteLabel}
             </Link>

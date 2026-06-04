@@ -14,10 +14,10 @@ export async function AboutCompanyOverview() {
           <div className="space-y-8">
             <Reveal direction="left">
               <div className="space-y-4">
-                <h2 className="font-heading text-3xl lg:text-4xl font-black text-[var(--color-primary-navy)] uppercase tracking-tight">
+                <h2 className="font-heading text-3xl lg:text-4xl font-black text-primary uppercase tracking-tight">
                   {t("title")}
                 </h2>
-                <div className="h-1.5 w-24 bg-[var(--color-accent-gold)]" />
+                <div className="h-1.5 w-24 bg-accent" />
               </div>
             </Reveal>
 
@@ -33,10 +33,10 @@ export async function AboutCompanyOverview() {
                 {["Reliable Mobilization", "Safety Certified", "GCC Coverage", "Expert Logistics"].map((item, idx) => (
                   <StaggerItem key={idx}>
                     <div className="flex items-center gap-3 group">
-                      <div className="flex h-6 w-6 items-center justify-center rounded-full bg-[var(--color-accent-gold)]/10 text-[var(--color-accent-gold)] group-hover:scale-110 transition-transform">
+                      <div className="flex h-6 w-6 items-center justify-center rounded-full bg-accent/10 text-accent group-hover:scale-110 transition-transform">
                         <CheckCircle2 className="h-4 w-4" />
                       </div>
-                      <span className="font-bold text-[var(--color-primary-navy)] text-sm uppercase tracking-wide">{item}</span>
+                      <span className="font-bold text-primary text-sm uppercase tracking-wide">{item}</span>
                     </div>
                   </StaggerItem>
                 ))}
@@ -57,15 +57,15 @@ export async function AboutCompanyOverview() {
                 
                 {/* Text overlaid on the grey image gap */}
                 <div className="absolute bottom-0 left-0 right-0 h-[45%] flex items-center justify-center p-8 text-center pointer-events-none">
-                  <h3 className="text-[var(--color-primary-navy)] font-black text-3xl sm:text-4xl lg:text-5xl uppercase tracking-widest leading-snug drop-shadow-sm">
+                  <h3 className="text-primary font-black text-3xl sm:text-4xl lg:text-5xl uppercase tracking-widest leading-snug drop-shadow-sm">
                     Excellence In <br/> Heavy Transport
                   </h3>
                 </div>
               </div>
               {/* Decorative elements */}
-              <div className="absolute -top-6 -right-6 w-32 h-32 border-t-4 border-r-4 border-[var(--color-accent-gold)]/20" />
-              <div className="absolute -bottom-6 -left-6 w-32 h-32 border-b-4 border-l-4 border-[var(--color-accent-gold)]/20" />
-              <div className="absolute top-1/2 -left-12 w-24 h-24 bg-[var(--color-accent-gold)] rounded-sm -translate-y-1/2 opacity-10 blur-2xl" />
+              <div className="absolute -top-6 -right-6 w-32 h-32 border-t-4 border-r-4 border-accent/20" />
+              <div className="absolute -bottom-6 -left-6 w-32 h-32 border-b-4 border-l-4 border-accent/20" />
+              <div className="absolute top-1/2 -left-12 w-24 h-24 bg-accent rounded-sm -translate-y-1/2 opacity-10 blur-2xl" />
             </div>
           </Reveal>
         </div>

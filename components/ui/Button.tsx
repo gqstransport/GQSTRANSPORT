@@ -8,10 +8,10 @@ type Props = ButtonHTMLAttributes<HTMLButtonElement> & {
 };
 
 const variants: Record<ButtonVariant, string> = {
-  primary: "bg-[var(--color-primary-navy)] text-white hover:bg-[var(--color-secondary-blue)]",
-  secondary: "bg-[var(--color-accent-gold)] text-[var(--color-primary-navy)] hover:opacity-90",
+  primary: "bg-primary text-white hover:bg-secondary",
+  secondary: "bg-accent text-primary hover:opacity-90",
   ghost:
-    "border border-white/40 bg-transparent text-white hover:border-[var(--color-accent-gold)] hover:text-[var(--color-accent-gold)]",
+    "border border-white/40 bg-transparent text-white hover:border-accent hover:text-accent",
 };
 
 export function Button({ className, variant = "primary", type = "button", ...props }: Props) {

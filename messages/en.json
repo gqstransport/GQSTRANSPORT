@@ -74,19 +74,43 @@
   "pages": {
     "quality": {
       "title": "Quality Standards",
-      "description": "Our commitment to excellence and reliability.",
+      "description": "Our commitment to excellence and reliability across every mobilization, lift, and transport operation in Saudi Arabia.",
       "commitmentTitle": "Unwavering Quality Commitment",
       "commitmentDescription": "We strictly adhere to industry best practices to ensure all machinery and transport operations meet the highest standards.",
       "coreStandards": "Our Core Standards",
       "accreditationsTitle": "Global Accreditations",
-      "accreditationsDescription": "Recognized by leading industry authorities for our steadfast commitment to quality management and operational excellence."
+      "accreditationsDescription": "Recognized by leading industry authorities for our steadfast commitment to quality management and operational excellence.",
+      "statsTitle": "Quality Performance at a Glance",
+      "workflowTitle": "Quality Assurance Workflow",
+      "workflowDescription": "Every project goes through our rigorous QA process from initiation to completion.",
+      "documentTitle": "Document Control & Traceability",
+      "documentDescription": "Full audit trails for permits, lift plans, maintenance records, and client sign-offs — ready for plant audits and third-party reviews.",
+      "operatorTitle": "Operator Excellence & Training",
+      "operatorDescription": "Certified crews, documented competencies, and recurring assessments keep every lift and haul aligned with site HSE requirements.",
+      "galleryTitle": "Quality in Action",
+      "ctaTitle": "Partner With a Quality-Led Operator",
+      "ctaDescription": "Request mobilization support backed by ISO-aligned processes, certified crews, and transparent project controls.",
+      "ctaButton": "Request a Quote"
     },
     "safety": {
       "title": "Safety First",
-      "description": "Protecting our people, assets, and environment.",
+      "description": "Protecting our people, assets, and environment across heavy transport, lifting, and industrial logistics.",
       "safetyFirstTitle": "Our Safety Culture",
       "safetyFirstDescription": "Safety is not just a policy; it's the foundation of everything we do. We operate with a zero-incident mindset.",
-      "pillarsTitle": "Pillars of Safety"
+      "pillarsTitle": "Pillars of Safety",
+      "statsTitle": "Safety Performance Metrics",
+      "zeroHarmTitle": "Zero-Harm Operational Mindset",
+      "zeroHarmDescription": "We embed hazard identification, permit-to-work discipline, and stop-work authority at every stage — from route survey to site handover.",
+      "hseTitle": "HSE Management System",
+      "hseDescription": "A structured framework aligned with ISO 45001 principles and major client requirements across KSA industrial corridors.",
+      "equipmentTitle": "Equipment & Site Safety Controls",
+      "equipmentDescription": "Pre-start inspections, load securement checks, and exclusion zones are mandatory before any equipment leaves the yard or enters a live site.",
+      "emergencyTitle": "Incident Response & Emergency Protocols",
+      "emergencyDescription": "While our goal is zero incidents, we are fully prepared with rapid response protocols to handle any unforeseen events.",
+      "galleryTitle": "Safety Training & Field Drills",
+      "ctaTitle": "Safety-Led Project Support",
+      "ctaDescription": "Mobilize with a team that treats HSE compliance as non-negotiable — not paperwork.",
+      "ctaButton": "Contact Our HSE Desk"
     },
     "home": {
       "hero": {
@@ -386,7 +410,11 @@
           "ISO 9001:2015 Quality Management",
           "Industrial Safety Certifications",
           "Authorized Transport Provider"
-        ]
+        ],
+        "imageAlt": "GQS Saudi Aramco registration approval letter",
+        "imageCaption": "Official ISO Accreditation",
+        "clickToEnlarge": "Click to view full size",
+        "closeLabel": "Close"
       }
     },
     "services": {

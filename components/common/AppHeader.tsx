@@ -32,11 +32,11 @@ export async function AppHeader() {
 
   return (
     <header className="sticky top-0 z-50 w-full">
-      <div className="border-b border-white/10 bg-[var(--color-ui-topbar)] text-white">
+      <div className="border-b border-white/10 bg-topbar text-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-2.5 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] font-medium text-white/85">
             <div className="group flex items-start gap-2 transition hover:text-white">
-              <span className="mt-0.5 flex h-7 w-7 items-center justify-center rounded-sm bg-[color-mix(in_srgb,var(--color-accent-gold)_25%,transparent)] text-[var(--color-accent-gold)] ring-1 ring-[var(--color-accent-gold)]/35 transition group-hover:bg-[var(--color-accent-gold)]/20">
+              <span className="mt-0.5 flex h-7 w-7 items-center justify-center rounded-sm bg-accent/25 text-accent ring-1 ring-accent/35 transition group-hover:bg-accent/20">
                 <Phone className="h-3.5 w-3.5" aria-hidden strokeWidth={2} />
               </span>
               <div className="flex flex-col leading-tight">
@@ -49,13 +49,13 @@ export async function AppHeader() {
               </div>
             </div>
             <a href={`mailto:${th("email")}`} className="group hidden items-center gap-2 transition hover:text-white sm:flex">
-              <span className="flex h-7 w-7 items-center justify-center rounded-sm bg-[color-mix(in_srgb,var(--color-accent-gold)_25%,transparent)] text-[var(--color-accent-gold)] ring-1 ring-[var(--color-accent-gold)]/35 transition group-hover:bg-[var(--color-accent-gold)]/20">
+              <span className="flex h-7 w-7 items-center justify-center rounded-sm bg-accent/25 text-accent ring-1 ring-accent/35 transition group-hover:bg-accent/20">
                 <Mail className="h-3.5 w-3.5" aria-hidden strokeWidth={2} />
               </span>
               <span>{th("email")}</span>
             </a>
             <span className="hidden items-center gap-2 lg:inline-flex">
-              <span className="flex h-7 w-7 items-center justify-center rounded-sm bg-[color-mix(in_srgb,var(--color-accent-gold)_25%,transparent)] text-[var(--color-accent-gold)] ring-1 ring-[var(--color-accent-gold)]/35">
+              <span className="flex h-7 w-7 items-center justify-center rounded-sm bg-accent/25 text-accent ring-1 ring-accent/35">
                 <MapPin className="h-3.5 w-3.5" aria-hidden strokeWidth={2} />
               </span>
               <span>{th("location")}</span>
@@ -64,12 +64,12 @@ export async function AppHeader() {
           <LanguageSwitcher
             className="flex items-center gap-1 rounded-full bg-black/20 p-0.5 ring-1 ring-white/10"
             inactiveClassName="rounded-full px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-white/75 transition hover:bg-white/10 hover:text-white"
-            activeClassName="rounded-full bg-[var(--color-accent-gold)] px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-[var(--color-primary-navy)] shadow-sm"
+            activeClassName="rounded-full bg-accent px-2.5 py-1 text-[10px] font-semibold uppercase tracking-wider text-primary shadow-sm"
           />
         </div>
       </div>
 
-      <div className="border-b border-black/[0.06] bg-[var(--color-surface-card)] shadow-[0_1px_0_rgba(12,31,60,0.04)]">
+      <div className="border-b border-black/[0.06] bg-card shadow-[0_1px_0_rgba(12,31,60,0.04)]">
         <div className="mx-auto flex max-w-7xl items-center gap-4 px-4 py-3.5 sm:gap-6 sm:px-6 sm:py-4 lg:px-8">
           <Link href="/" className="group flex shrink-0 items-center gap-3 transition-transform duration-200">
             <div className="relative h-11 w-11 sm:h-13 sm:w-13 transition-transform group-hover:scale-105">
@@ -83,10 +83,10 @@ export async function AppHeader() {
               />
             </div>
             <div className="flex flex-col text-start select-none">
-              <span className="font-heading text-base sm:text-lg font-black leading-none tracking-tight text-[var(--color-primary-navy)] transition-colors group-hover:text-[var(--color-accent-gold)] uppercase">
+              <span className="font-heading text-base sm:text-lg font-black leading-none tracking-tight text-primary transition-colors group-hover:text-accent uppercase">
                 Gulf Quality
               </span>
-              <span className="font-heading text-[9px] sm:text-[10px] font-bold leading-none tracking-[0.25em] text-[var(--color-accent-gold)] transition-colors group-hover:text-[var(--color-primary-navy)] mt-1 uppercase">
+              <span className="font-heading text-[9px] sm:text-[10px] font-bold leading-none tracking-[0.25em] text-accent transition-colors group-hover:text-primary mt-1 uppercase">
                 Structure Est.
               </span>
             </div>

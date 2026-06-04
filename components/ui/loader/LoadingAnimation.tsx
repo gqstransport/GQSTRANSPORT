@@ -136,7 +136,7 @@ const LoadingAnimation: React.FC = () => {
       <div className="milPreloaderAnimation relative z-10">
         <div className="milPosAbs milAnimation1">
           <p className="milH3 font-heading font-bold color-mil-txt">
-            Industrial
+            Integrated
           </p>
           <p className="milH3 font-heading font-bold color-mil-txt" style={{ color: 'var(--color-accent-gold)' }}>
             Logistics

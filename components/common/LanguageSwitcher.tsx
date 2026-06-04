@@ -37,7 +37,7 @@ export function LanguageSwitcher({
             className={cn(
               isActive
                 ? (activeClassName ??
-                    "rounded-sm bg-[var(--color-accent-gold)] px-2 py-1 text-xs font-medium uppercase tracking-wide text-[var(--color-primary-navy)]")
+                    "rounded-sm bg-accent px-2 py-1 text-xs font-medium uppercase tracking-wide text-primary")
                 : (inactiveClassName ??
                     "rounded-sm px-2 py-1 text-xs font-medium uppercase tracking-wide text-white/80 transition-colors hover:text-white"),
             )}

@@ -13,28 +13,28 @@ export async function ContactDetails() {
       label: "Phone Support",
       value: t("phone"),
       href: phoneToTelHref(t("phone")),
-      color: "bg-[var(--color-surface-soft)] text-[var(--color-primary-navy)]"
+      color: "bg-surface-soft text-primary"
     },
     {
       icon: Phone,
       label: "Phone Support",
       value: t("phoneSecondary"),
       href: phoneToTelHref(t("phoneSecondary")),
-      color: "bg-[var(--color-surface-soft)] text-[var(--color-primary-navy)]"
+      color: "bg-surface-soft text-primary"
     },
     {
       icon: Mail,
       label: "Email Inquiry",
       value: t("email"),
       href: `mailto:${t("email")}`,
-      color: "bg-[var(--color-surface-soft)] text-[var(--color-primary-navy)]"
+      color: "bg-surface-soft text-primary"
     },
     {
       icon: MessageCircle,
       label: "WhatsApp",
       value: "Chat With Us",
       href: phoneToWhatsAppHref(t("phone")),
-      color: "bg-[var(--color-accent-gold)] text-[var(--color-primary-navy)]",
+      color: "bg-accent text-primary",
       isHighlighted: true
     }
   ];
@@ -52,17 +52,17 @@ export async function ContactDetails() {
                     href={info.href}
                     className={`group flex flex-col items-center text-center p-10 rounded-sm border transition-all duration-500 h-full ${
                       info.isHighlighted 
-                        ? 'bg-[var(--color-primary-navy)] border-[var(--color-primary-navy)] text-white shadow-2xl hover:scale-105' 
-                        : 'bg-white border-[var(--color-border)] hover:border-[var(--color-accent-gold)] hover:shadow-xl'
+                        ? 'bg-primary border-primary text-white shadow-2xl hover:scale-105' 
+                        : 'bg-white border-border hover:border-accent hover:shadow-xl'
                     }`}
                   >
                     <div className={`mb-6 flex h-16 w-16 items-center justify-center rounded-sm transition-all duration-500 group-hover:scale-110 group-hover:rotate-6 ${
-                      info.isHighlighted ? 'bg-[var(--color-accent-gold)] text-[var(--color-primary-navy)]' : info.color
+                      info.isHighlighted ? 'bg-accent text-primary' : info.color
                     }`}>
                       <Icon className="h-8 w-8" />
                     </div>
                     <div className="space-y-2">
-                      <p className={`text-[10px] font-bold uppercase tracking-[0.3em] ${info.isHighlighted ? 'text-[var(--color-accent-gold)]' : 'text-gray-400'}`}>
+                      <p className={`text-[10px] font-bold uppercase tracking-[0.3em] ${info.isHighlighted ? 'text-accent' : 'text-gray-400'}`}>
                         {info.label}
                       </p>
                       <p className="text-xl font-black uppercase tracking-tight">

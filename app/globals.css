@@ -25,8 +25,13 @@
   --color-foreground: var(--color-text-primary);
   --color-primary: var(--color-primary-navy);
   --color-accent: var(--color-accent-gold);
+  --color-secondary: var(--color-secondary-blue);
+  --color-topbar: var(--color-ui-topbar);
+  --color-card: var(--color-surface-card);
+  --color-footer: var(--color-footer-bg);
   --color-border: var(--color-border);
   --color-muted: var(--color-muted);
+  --color-muted-foreground: var(--color-text-muted);
   --color-surface-soft: var(--color-surface-soft);
 }
 

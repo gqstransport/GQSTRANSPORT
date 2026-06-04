@@ -38,7 +38,7 @@ export function ListPagination({
         type="button"
         disabled={page <= 1}
         onClick={() => onPageChange(page - 1)}
-        className="flex items-center gap-2 rounded-sm border border-black/10 px-4 py-2.5 text-xs font-black uppercase tracking-widest text-[var(--color-primary-navy)] transition hover:border-[var(--color-accent-gold)] disabled:cursor-not-allowed disabled:opacity-40"
+        className="flex items-center gap-2 rounded-sm border border-black/10 px-4 py-2.5 text-xs font-black uppercase tracking-widest text-primary transition hover:border-accent disabled:cursor-not-allowed disabled:opacity-40"
       >
         <ChevronLeft className="h-4 w-4" />
         Previous
@@ -57,8 +57,8 @@ export function ListPagination({
               onClick={() => onPageChange(p)}
               className={`min-w-[2.5rem] rounded-sm px-3 py-2 text-sm font-bold transition ${
                 p === page
-                  ? "bg-[var(--color-primary-navy)] text-[var(--color-accent-gold)]"
-                  : "text-gray-600 hover:bg-[var(--color-surface-soft)]"
+                  ? "bg-primary text-accent"
+                  : "text-gray-600 hover:bg-surface-soft"
               }`}
             >
               {p}
@@ -71,7 +71,7 @@ export function ListPagination({
         type="button"
         disabled={page >= totalPages}
         onClick={() => onPageChange(page + 1)}
-        className="flex items-center gap-2 rounded-sm border border-black/10 px-4 py-2.5 text-xs font-black uppercase tracking-widest text-[var(--color-primary-navy)] transition hover:border-[var(--color-accent-gold)] disabled:cursor-not-allowed disabled:opacity-40"
+        className="flex items-center gap-2 rounded-sm border border-black/10 px-4 py-2.5 text-xs font-black uppercase tracking-widest text-primary transition hover:border-accent disabled:cursor-not-allowed disabled:opacity-40"
       >
         Next
         <ChevronRight className="h-4 w-4" />

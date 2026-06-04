@@ -3,6 +3,9 @@ import { PageHero } from "@/components/common/PageHero";
 import { Reveal, StaggerContainer, StaggerItem } from "@/components/ui/motion-reveal";
 import { Activity, Map, ShieldCheck, Zap, Database, Cloud, Smartphone, Lock, Shield, FileCheck } from "lucide-react";
 import Image from "next/image";
+import { PlaceholderImage } from "@/components/ui/PlaceholderImage";
+import { ImageStrip } from "@/components/common/ImageStrip";
+import { ImageBanner } from "@/components/common/ImageBanner";
 
 export default async function IoTPage() {
   const t = await getTranslations("pages.services.iot");
@@ -13,7 +16,10 @@ export default async function IoTPage() {
         title={t("title")}
         description={t("description")}
         label="IoT & Telematics"
+        imageId="iot"
       />
+
+      <ImageBanner id="iot" />
 
       {/* Main Content Section with Placeholder Image */}
       <section className="bg-white py-24">
@@ -21,10 +27,10 @@ export default async function IoTPage() {
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <Reveal direction="left">
               <div className="space-y-6">
-                <h2 className="font-heading text-3xl font-black uppercase tracking-tight text-[var(--color-primary-navy)]">
+                <h2 className="font-heading text-3xl font-black uppercase tracking-tight text-primary">
                   {t("overviewTitle")}
                 </h2>
-                <div className="h-1.5 w-24 bg-[var(--color-accent-gold)]" />
+                <div className="h-1.5 w-24 bg-accent" />
                 <p className="text-lg text-gray-600 leading-relaxed font-medium">
                   {t("overviewDescription")}
                 </p>
@@ -36,7 +42,7 @@ export default async function IoTPage() {
                     "Driver behavior analysis"
                   ].map((feature, idx) => (
                     <li key={idx} className="flex items-center gap-3 text-gray-700 font-medium">
-                      <Zap className="h-5 w-5 text-[var(--color-accent-gold)] shrink-0" />
+                      <Zap className="h-5 w-5 text-accent shrink-0" />
                       {feature}
                     </li>
                   ))}
@@ -45,14 +51,23 @@ export default async function IoTPage() {
             </Reveal>
             
             <Reveal direction="right" delay={0.2}>
-              <div className="relative aspect-video rounded-sm overflow-hidden bg-gray-100 border border-[var(--color-border)] shadow-xl">
-                {/* Client requested placeholders */}
-                <Image
-                  src="/assets/images/iot_dashboard_1780041858553.png"
-                  alt="IoT Dashboard Placeholder"
-                  fill
-                  className="object-cover"
-                />
+              <div className="grid gap-4">
+                <div className="relative aspect-video rounded-sm overflow-hidden bg-gray-100 border border-border shadow-xl">
+                  <Image
+                    src="/assets/images/iot_dashboard_1780041858553.png"
+                    alt="IoT Dashboard"
+                    fill
+                    className="object-cover"
+                  />
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="relative aspect-4/3 overflow-hidden rounded-sm border border-border shadow-md">
+                    <PlaceholderImage id="fleet" alt="Fleet tracking" fill />
+                  </div>
+                  <div className="relative aspect-4/3 overflow-hidden rounded-sm border border-border shadow-md">
+                    <PlaceholderImage id="transport" alt="Transport telematics" fill />
+                  </div>
+                </div>
               </div>
             </Reveal>
           </div>
@@ -60,13 +75,13 @@ export default async function IoTPage() {
       </section>
 
       {/* Benefits Section */}
-      <section className="bg-[var(--color-surface-soft)] py-24">
+      <section className="bg-surface-soft py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 space-y-4">
-            <h2 className="font-heading text-3xl font-black uppercase tracking-tight text-[var(--color-primary-navy)]">
+            <h2 className="font-heading text-3xl font-black uppercase tracking-tight text-primary">
               {t("benefitsTitle")}
             </h2>
-            <div className="h-1.5 w-24 bg-[var(--color-accent-gold)] mx-auto" />
+            <div className="h-1.5 w-24 bg-accent mx-auto" />
           </div>
 
           <StaggerContainer>
@@ -77,10 +92,15 @@ export default async function IoTPage() {
                 { icon: ShieldCheck, title: "Enhanced Safety", desc: "Monitor compliance and improve driver safety with real-time metrics." }
               ].map((item, idx) => (
                 <StaggerItem key={idx}>
-                  <div className="bg-white p-10 border border-[var(--color-border)] hover:border-[var(--color-accent-gold)] transition-colors duration-300">
-                    <item.icon className="h-10 w-10 text-[var(--color-accent-gold)] mb-6" />
-                    <h3 className="text-xl font-bold uppercase text-[var(--color-primary-navy)] mb-3">{item.title}</h3>
-                    <p className="text-gray-600 font-medium">{item.desc}</p>
+                  <div className="overflow-hidden bg-white border border-border hover:border-accent transition-colors duration-300">
+                    <div className="relative aspect-3/2 overflow-hidden">
+                      <PlaceholderImage id={idx === 0 ? "map" : idx === 1 ? "maintenance" : "safety"} alt={item.title} fill />
+                    </div>
+                    <div className="p-8">
+                      <item.icon className="h-8 w-8 text-accent mb-4" />
+                      <h3 className="text-lg font-bold uppercase text-primary mb-2">{item.title}</h3>
+                      <p className="text-gray-600 font-medium text-sm">{item.desc}</p>
+                    </div>
                   </div>
                 </StaggerItem>
               ))}
@@ -88,15 +108,27 @@ export default async function IoTPage() {
           </StaggerContainer>
         </div>
       </section>
+
+      <section className="py-12 bg-white">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <ImageStrip
+            items={[
+              { id: "iot", alt: "IoT dashboard" },
+              { id: "fleet", alt: "Fleet monitoring" },
+              { id: "logistics", alt: "Logistics data" },
+            ]}
+          />
+        </div>
+      </section>
       
       {/* Another Placeholder Section */}
       <section className="bg-white py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center">
              <Reveal direction="up">
-                <h3 className="font-heading text-2xl font-black uppercase tracking-tight text-[var(--color-primary-navy)] mb-8">
+                <h3 className="font-heading text-2xl font-black uppercase tracking-tight text-primary mb-8">
                   Telematics Integration Workflow
                 </h3>
-                <div className="relative w-full max-w-4xl mx-auto aspect-[21/9] rounded-sm overflow-hidden bg-gray-100 border border-[var(--color-border)] shadow-md">
+                <div className="relative w-full max-w-4xl mx-auto aspect-21/9 rounded-sm overflow-hidden bg-gray-100 border border-border shadow-md">
                   <Image
                     src="/assets/images/iot_workflow_1780041878069.png"
                     alt="Workflow Diagram Placeholder"
@@ -111,13 +143,13 @@ export default async function IoTPage() {
         </div>
       </section>
     {/* Integration Capabilities Section */}
-      <section className="bg-[var(--color-surface-soft)] py-24">
+      <section className="bg-surface-soft py-24">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
           <div className="text-center mb-16 space-y-4">
-            <h2 className="font-heading text-3xl font-black uppercase tracking-tight text-[var(--color-primary-navy)]">
+            <h2 className="font-heading text-3xl font-black uppercase tracking-tight text-primary">
               Seamless Integration Capabilities
             </h2>
-            <div className="h-1.5 w-24 bg-[var(--color-accent-gold)] mx-auto" />
+            <div className="h-1.5 w-24 bg-accent mx-auto" />
             <p className="mt-6 text-gray-500 font-medium max-w-2xl mx-auto">
               Our telematics stack is designed to integrate effortlessly with your existing corporate infrastructure, providing a unified view of your logistics operations.
             </p>
@@ -131,9 +163,9 @@ export default async function IoTPage() {
                 { icon: Smartphone, title: "Client Portals", desc: "Dedicated mobile and web portals giving you 24/7 visibility into your cargo's exact location and status." }
               ].map((item, idx) => (
                 <StaggerItem key={idx}>
-                  <div className="bg-white p-10 border border-[var(--color-border)] hover:border-[var(--color-accent-gold)] transition-colors duration-300">
-                    <item.icon className="h-10 w-10 text-[var(--color-accent-gold)] mb-6" />
-                    <h3 className="text-xl font-bold uppercase text-[var(--color-primary-navy)] mb-3">{item.title}</h3>
+                  <div className="bg-white p-10 border border-border hover:border-accent transition-colors duration-300">
+                    <item.icon className="h-10 w-10 text-accent mb-6" />
+                    <h3 className="text-xl font-bold uppercase text-primary mb-3">{item.title}</h3>
                     <p className="text-gray-600 font-medium">{item.desc}</p>
                   </div>
                 </StaggerItem>
@@ -148,7 +180,7 @@ export default async function IoTPage() {
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
            <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 items-center">
             <Reveal direction="left">
-               <div className="bg-[var(--color-primary-navy)] p-12 rounded-sm text-white shadow-2xl relative overflow-hidden">
+               <div className="bg-primary p-12 rounded-sm text-white shadow-2xl relative overflow-hidden">
                  <div className="absolute top-0 right-0 p-8 opacity-10">
                    <Shield className="w-48 h-48" />
                  </div>
@@ -165,7 +197,7 @@ export default async function IoTPage() {
                     { icon: ShieldCheck, text: "Regular third-party penetration testing and security audits" }
                   ].map((item, idx) => (
                     <li key={idx} className="flex items-center gap-3 font-medium">
-                      <item.icon className="h-5 w-5 text-[var(--color-accent-gold)] shrink-0" />
+                      <item.icon className="h-5 w-5 text-accent shrink-0" />
                       {item.text}
                     </li>
                   ))}
@@ -173,11 +205,14 @@ export default async function IoTPage() {
                </div>
             </Reveal>
             <Reveal direction="right" delay={0.2}>
+              <div className="relative aspect-4/3 overflow-hidden rounded-sm border border-border shadow-xl mb-8">
+                <PlaceholderImage id="certification" alt="Data security" fill />
+              </div>
               <div className="space-y-6">
-                 <h3 className="font-heading text-2xl font-black uppercase tracking-tight text-[var(--color-primary-navy)]">
+                 <h3 className="font-heading text-2xl font-black uppercase tracking-tight text-primary">
                    Why Data Sovereignty Matters
                  </h3>
-                 <div className="h-1.5 w-16 bg-[var(--color-accent-gold)]" />
+                 <div className="h-1.5 w-16 bg-accent" />
                  <p className="text-lg text-gray-600 leading-relaxed font-medium">
                    For critical infrastructure projects and sensitive industrial movements, the security of telematics data is paramount. 
                  </p>

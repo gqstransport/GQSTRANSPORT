@@ -10,7 +10,7 @@ export async function AppFooter() {
   const t = await getTranslations();
 
   return (
-    <footer className="bg-[var(--color-primary-navy)] text-white relative overflow-hidden flex flex-col">
+    <footer className="bg-primary text-white relative overflow-hidden flex flex-col">
       {/* Cinematic Background Image */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <Image
@@ -19,7 +19,7 @@ export async function AppFooter() {
           fill
           className="object-cover opacity-30 mix-blend-luminosity"
         />
-        <div className="absolute inset-0 bg-gradient-to-b from-[var(--color-primary-navy)]/90 to-[var(--color-primary-navy)]/95" />
+        <div className="absolute inset-0 bg-gradient-to-b from-primary/90 to-primary/95" />
       </div>
 
       <div className="relative z-10 flex flex-col w-full h-full">
@@ -53,10 +53,10 @@ export async function AppFooter() {
                 />
               </div>
               <div className="flex flex-col text-start select-none">
-                <span className="font-heading text-lg sm:text-xl font-black leading-none tracking-tight text-white transition-colors group-hover:text-[var(--color-accent-gold)] uppercase">
+                <span className="font-heading text-lg sm:text-xl font-black leading-none tracking-tight text-white transition-colors group-hover:text-accent uppercase">
                   Gulf Quality
                 </span>
-                <span className="font-heading text-[10px] sm:text-[11px] font-bold leading-none tracking-[0.25em] text-[var(--color-accent-gold)] transition-colors group-hover:text-white mt-1.5 uppercase">
+                <span className="font-heading text-[10px] sm:text-[11px] font-bold leading-none tracking-[0.25em] text-accent transition-colors group-hover:text-white mt-1.5 uppercase">
                   Structure Est.
                 </span>
               </div>
@@ -68,7 +68,7 @@ export async function AppFooter() {
 
           {/* Quick Links */}
           <div className="space-y-8">
-            <h4 className="text-xs font-black uppercase tracking-[0.2em] text-[var(--color-accent-gold)]">
+            <h4 className="text-xs font-black uppercase tracking-[0.2em] text-accent">
               Quick Links
             </h4>
             <ul className="space-y-4">
@@ -78,20 +78,20 @@ export async function AppFooter() {
                     href={`/${key === "home" ? "" : key}`}
                     className="text-sm font-bold uppercase tracking-widest text-white/40 hover:text-white transition-colors flex items-center gap-2 group"
                   >
-                    <div className="h-px w-0 bg-[var(--color-accent-gold)] transition-all group-hover:w-4" />
+                    <div className="h-px w-0 bg-accent transition-all group-hover:w-4" />
                     {t(`nav.${key}`)}
                   </Link>
                 </li>
               ))}
             </ul>
-            <div className="pt-4 mt-4 border-t border-[var(--color-accent-gold)]/20">
+            <div className="pt-4 mt-4 border-t border-accent/20">
               <ul className="space-y-4">
                 <li>
                   <Link
                     href="/privacy-policy"
                     className="text-sm font-bold uppercase tracking-widest text-white/40 hover:text-white transition-colors flex items-center gap-2 group"
                   >
-                    <div className="h-px w-0 bg-[var(--color-accent-gold)] transition-all group-hover:w-4" />
+                    <div className="h-px w-0 bg-accent transition-all group-hover:w-4" />
                     Company Policy
                   </Link>
                 </li>
@@ -100,7 +100,7 @@ export async function AppFooter() {
                     href="/terms-conditions"
                     className="text-sm font-bold uppercase tracking-widest text-white/40 hover:text-white transition-colors flex items-center gap-2 group"
                   >
-                    <div className="h-px w-0 bg-[var(--color-accent-gold)] transition-all group-hover:w-4" />
+                    <div className="h-px w-0 bg-accent transition-all group-hover:w-4" />
                     Terms & Conditions
                   </Link>
                 </li>
@@ -110,7 +110,7 @@ export async function AppFooter() {
 
           {/* Core Services */}
           <div className="space-y-8">
-            <h4 className="text-xs font-black uppercase tracking-[0.2em] text-[var(--color-accent-gold)]">
+            <h4 className="text-xs font-black uppercase tracking-[0.2em] text-accent">
               Core Services
             </h4>
             <ul className="space-y-4">
@@ -124,12 +124,12 @@ export async function AppFooter() {
 
           {/* Contact Info */}
           <div className="space-y-8">
-            <h4 className="text-xs font-black uppercase tracking-[0.2em] text-[var(--color-accent-gold)]">
+            <h4 className="text-xs font-black uppercase tracking-[0.2em] text-accent">
               Contact Details
             </h4>
             <ul className="space-y-6">
               <li className="flex items-start gap-4 group">
-                <MapPin className="h-5 w-5 shrink-0 text-[var(--color-accent-gold)] group-hover:scale-110 transition-transform" />
+                <MapPin className="h-5 w-5 shrink-0 text-accent group-hover:scale-110 transition-transform" />
                 <span className="text-sm font-bold leading-relaxed text-white/50 group-hover:text-white transition-colors">
                   P.O.Box No : 25<br />
                   Saad Bin Al Rabia Street<br />
@@ -137,7 +137,7 @@ export async function AppFooter() {
                 </span>
               </li>
               <li className="flex items-center gap-4 group">
-                <Phone className="h-5 w-5 shrink-0 text-[var(--color-accent-gold)] group-hover:scale-110 transition-transform" />
+                <Phone className="h-5 w-5 shrink-0 text-accent group-hover:scale-110 transition-transform" />
                 <div className="flex flex-col gap-1.5">
                   <a
                     href={phoneToTelHref(t("header.phone"))}
@@ -154,7 +154,7 @@ export async function AppFooter() {
                 </div>
               </li>
               <li className="flex items-center gap-4 group">
-                <Mail className="h-5 w-5 shrink-0 text-[var(--color-accent-gold)] group-hover:scale-110 transition-transform" />
+                <Mail className="h-5 w-5 shrink-0 text-accent group-hover:scale-110 transition-transform" />
                 <a
                   href={`mailto:${t("header.email")}`}
                   className="text-sm font-bold text-white/50 transition-colors group-hover:text-white"
@@ -163,7 +163,7 @@ export async function AppFooter() {
                 </a>
               </li>
               <li className="flex items-center gap-4 group">
-                <Globe className="h-5 w-5 shrink-0 text-[var(--color-accent-gold)] group-hover:scale-110 transition-transform" />
+                <Globe className="h-5 w-5 shrink-0 text-accent group-hover:scale-110 transition-transform" />
                 <a
                   href="https://www.gqstransport.com"
                   target="_blank"

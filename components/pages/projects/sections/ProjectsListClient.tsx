@@ -41,9 +41,9 @@ export function ProjectsListClient({ items }: { items: ProjectItem[] }) {
           >
             <Link
               href={`/projects/${project.id}`}
-              className="group block overflow-hidden rounded-sm border border-black/5 bg-[var(--color-surface-soft)] shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl"
+              className="group block overflow-hidden rounded-sm border border-black/5 bg-surface-soft shadow-sm transition-all duration-500 hover:-translate-y-2 hover:shadow-2xl"
             >
-              <div className="relative aspect-[16/11] overflow-hidden border-b border-black/5">
+              <div className="relative aspect-16/11 overflow-hidden border-b border-black/5">
                 <CmsImage
                   src={project.image}
                   alt={project.title}
@@ -52,8 +52,8 @@ export function ProjectsListClient({ items }: { items: ProjectItem[] }) {
                   sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
                 />
 
-                <div className="absolute inset-0 flex flex-col items-center justify-center bg-[var(--color-primary-navy)]/80 p-8 text-center opacity-0 transition-opacity duration-500 group-hover:opacity-100">
-                  <div className="mb-4 flex h-14 w-14 -translate-y-4 items-center justify-center rounded-full bg-[var(--color-accent-gold)] text-[var(--color-primary-navy)] transition-transform duration-500 group-hover:translate-y-0">
+                <div className="absolute inset-0 flex flex-col items-center justify-center bg-primary/80 p-8 text-center opacity-0 transition-opacity duration-500 group-hover:opacity-100">
+                  <div className="mb-4 flex h-14 w-14 -translate-y-4 items-center justify-center rounded-full bg-accent text-primary transition-transform duration-500 group-hover:translate-y-0">
                     <ArrowUpRight className="h-7 w-7" />
                   </div>
                   <span className="text-[10px] font-black uppercase tracking-[0.2em] text-white">
@@ -65,21 +65,21 @@ export function ProjectsListClient({ items }: { items: ProjectItem[] }) {
               </div>
 
               <div className="space-y-4 p-8">
-                <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-[var(--color-accent-gold)]">
+                <div className="flex items-center gap-2 text-[10px] font-bold uppercase tracking-widest text-accent">
                   <MapPin className="h-3 w-3" />
                   {project.location}
                 </div>
-                <h3 className="font-heading text-xl font-black uppercase leading-tight tracking-tight text-[var(--color-primary-navy)] transition-colors group-hover:text-[var(--color-accent-gold)]">
+                <h3 className="font-heading text-xl font-black uppercase leading-tight tracking-tight text-primary transition-colors group-hover:text-accent">
                   {project.title}
                 </h3>
                 <p className="line-clamp-2 text-xs font-medium leading-relaxed text-gray-500">
                   {project.scope}
                 </p>
                 <div className="flex items-center justify-between border-t border-black/5 pt-4">
-                  <span className="text-[9px] font-black uppercase tracking-[0.2em] text-[var(--color-primary-navy)]">
+                  <span className="text-[9px] font-black uppercase tracking-[0.2em] text-primary">
                     Case Study
                   </span>
-                  <ArrowUpRight className="h-4 w-4 text-[var(--color-accent-gold)] transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
+                  <ArrowUpRight className="h-4 w-4 text-accent transition-transform group-hover:-translate-y-1 group-hover:translate-x-1" />
                 </div>
               </div>
             </Link>

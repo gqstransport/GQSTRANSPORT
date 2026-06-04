@@ -61,17 +61,17 @@ export function ContactForm() {
   }
 
   return (
-    <section className="bg-[var(--color-surface-soft)] py-24 lg:py-32 overflow-hidden">
+    <section className="bg-surface-soft py-24 lg:py-32 overflow-hidden">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-16 lg:gap-24 items-start">
           <div className="space-y-10">
             <Reveal direction="left">
               <div className="space-y-4">
-                <span className="text-[var(--color-accent-gold)] font-bold uppercase tracking-[0.3em] text-xs">Direct Inquiry</span>
-                <h2 className="font-heading text-4xl lg:text-5xl font-black text-[var(--color-primary-navy)] uppercase tracking-tight leading-tight">
+                <span className="text-accent font-bold uppercase tracking-[0.3em] text-xs">Direct Inquiry</span>
+                <h2 className="font-heading text-4xl lg:text-5xl font-black text-primary uppercase tracking-tight leading-tight">
                   Send Us A Message
                 </h2>
-                <div className="h-1.5 w-24 bg-[var(--color-accent-gold)]" />
+                <div className="h-1.5 w-24 bg-accent" />
               </div>
             </Reveal>
 
@@ -80,11 +80,11 @@ export function ContactForm() {
                 <p className="text-xl text-gray-500 font-medium leading-relaxed">
                   Have a specific project in mind? Our team is ready to provide you with expert logistical advice and equipment support.
                 </p>
-                <div className="flex items-center gap-4 p-6 bg-white border border-[var(--color-border)] rounded-sm">
-                  <div className="flex h-12 w-12 items-center justify-center rounded-sm bg-[var(--color-accent-gold)]/10 text-[var(--color-accent-gold)]">
+                <div className="flex items-center gap-4 p-6 bg-white border border-border rounded-sm">
+                  <div className="flex h-12 w-12 items-center justify-center rounded-sm bg-accent/10 text-accent">
                     <span className="font-black text-lg">24/7</span>
                   </div>
-                  <p className="text-sm font-bold text-[var(--color-primary-navy)] uppercase tracking-wide">
+                  <p className="text-sm font-bold text-primary uppercase tracking-wide">
                     Emergency Support Available For GCC Projects
                   </p>
                 </div>
@@ -118,7 +118,7 @@ export function ContactForm() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="John Doe"
-                      className="w-full bg-gray-50 border border-gray-200 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-[var(--color-accent-gold)] transition-colors"
+                      className="w-full bg-gray-50 border border-gray-200 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-accent transition-colors"
                     />
                   </div>
                 </div>
@@ -135,7 +135,7 @@ export function ContactForm() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="john@company.com"
-                      className="w-full bg-gray-50 border border-gray-200 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-[var(--color-accent-gold)] transition-colors"
+                      className="w-full bg-gray-50 border border-gray-200 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-accent transition-colors"
                     />
                   </div>
                 </div>
@@ -153,7 +153,7 @@ export function ContactForm() {
                     value={phone}
                     onChange={(e) => setPhone(e.target.value)}
                     placeholder="+966 561811920"
-                    className="w-full bg-gray-50 border border-gray-200 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-[var(--color-accent-gold)] transition-colors"
+                    className="w-full bg-gray-50 border border-gray-200 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-accent transition-colors"
                   />
                 </div>
               </div>
@@ -170,7 +170,7 @@ export function ContactForm() {
                     value={subject}
                     onChange={(e) => setSubject(e.target.value)}
                     placeholder="Project Inquiry"
-                    className="w-full bg-gray-50 border border-gray-200 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-[var(--color-accent-gold)] transition-colors"
+                    className="w-full bg-gray-50 border border-gray-200 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-accent transition-colors"
                   />
                 </div>
               </div>
@@ -187,7 +187,7 @@ export function ContactForm() {
                     value={message}
                     onChange={(e) => setMessage(e.target.value)}
                     placeholder="Tell us about your requirements..."
-                    className="w-full bg-gray-50 border border-gray-200 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-[var(--color-accent-gold)] transition-colors resize-none"
+                    className="w-full bg-gray-50 border border-gray-200 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-accent transition-colors resize-none"
                   />
                 </div>
               </div>
@@ -195,7 +195,7 @@ export function ContactForm() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full group bg-[var(--color-primary-navy)] text-white py-5 rounded-sm font-black uppercase tracking-[0.2em] text-sm hover:bg-[var(--color-accent-gold)] hover:text-[var(--color-primary-navy)] transition-all duration-500 shadow-xl shadow-navy/20 flex items-center justify-center gap-3 active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none"
+                className="w-full group bg-primary text-white py-5 rounded-sm font-black uppercase tracking-[0.2em] text-sm hover:bg-accent hover:text-primary transition-all duration-500 shadow-xl shadow-navy/20 flex items-center justify-center gap-3 active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none"
               >
                 {loading ? "Sending…" : "Send Message"}
                 <Send className="h-4 w-4 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />

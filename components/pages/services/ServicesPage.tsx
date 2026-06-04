@@ -25,7 +25,11 @@ import { apiUrl } from "@/lib/api";
 import { PageHero } from "@/components/common/PageHero";
 import { ClientLogosMarquee } from "@/components/common/ClientLogosMarquee";
 import { Reveal } from "@/components/ui/motion-reveal";
-import { CmsImage } from "@/components/ui/CmsImage";
+import { ServiceImage } from "@/components/ui/ServiceImage";
+import { PlaceholderImage } from "@/components/ui/PlaceholderImage";
+import { ImageStrip } from "@/components/common/ImageStrip";
+import { ImageBanner } from "@/components/common/ImageBanner";
+import { getCategoryPlaceholder, getIndustryPlaceholder } from "@/lib/placeholder-images";
 
 
 const categoryAltTexts: Record<string, string> = {
@@ -106,16 +110,19 @@ export function ServicesPage() {
         description="GQS provides integrated heavy transport, machinery rental, lifting, and industrial logistics solutions across Saudi Arabia and GCC routes."
         label="Integrated Industrial Solutions"
         centered={true}
+        imageId="heroServices"
       />
 
+      <ImageBanner id="transport" />
+
       {/* Complete Services List Section */}
-      <section className="bg-[var(--color-surface-soft)] py-20 lg:py-32 relative z-20 -mt-10">
+      <section className="bg-surface-soft py-20 lg:py-32 relative z-20 -mt-10">
         <div className="container mx-auto px-4">
           <div className="text-center mb-16">
-            <h2 className="font-heading text-3xl font-bold text-[var(--color-primary-navy)] md:text-5xl">
+            <h2 className="font-heading text-3xl font-bold text-primary md:text-5xl">
               Our Complete Range of Services
             </h2>
-            <div className="mx-auto mt-6 h-1 w-24 bg-[var(--color-accent-gold)]" />
+            <div className="mx-auto mt-6 h-1 w-24 bg-accent" />
           </div>
 
           {loading ? (
@@ -135,9 +142,9 @@ export function ServicesPage() {
                   >
                   <div className="grid lg:grid-cols-12">
                     {/* Category Details (Left Side) */}
-                    <div className="lg:col-span-4 bg-[var(--color-primary-navy)] p-10 text-white flex flex-col justify-between">
+                    <div className="lg:col-span-4 bg-primary p-10 text-white flex flex-col justify-between">
                       <div>
-                        <div className="inline-flex h-16 w-16 items-center justify-center rounded-sm bg-white/10 text-[var(--color-accent-gold)] mb-8">
+                        <div className="inline-flex h-16 w-16 items-center justify-center rounded-sm bg-white/10 text-accent mb-8">
                           <Icon className="h-8 w-8" />
                         </div>
                         <h3 className="font-heading text-3xl font-bold mb-4">
@@ -149,7 +156,7 @@ export function ServicesPage() {
                       </div>
                       <Link
                         href={`/services/${category.slug}`}
-                        className="group inline-flex items-center gap-3 text-[var(--color-accent-gold)] font-bold uppercase tracking-wider transition-all"
+                        className="group inline-flex items-center gap-3 text-accent font-bold uppercase tracking-wider transition-all"
                       >
                         <span>View Category Overview</span>
                         <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-2" />
@@ -157,15 +164,16 @@ export function ServicesPage() {
                     </div>
 
                     {/* Middle Equipment Image Panel (Column 2) */}
-                    <div className="lg:col-span-3 relative min-h-[300px] lg:min-h-full w-full overflow-hidden group bg-[var(--color-surface-soft)]">
-                      <CmsImage
-                        src={category.image || "/assets/images/founder_operations.png"}
+                    <div className="lg:col-span-3 relative min-h-[300px] lg:min-h-full w-full overflow-hidden group bg-surface-soft">
+                      <ServiceImage
+                        src={category.image}
+                        fallbackId={getCategoryPlaceholder(category.slug)}
                         alt={categoryAltTexts[category.slug] || "GQS Services"}
                         fill
                         sizes="(max-width: 1024px) 100vw, 25vw"
-                        className="object-cover transition-transform duration-700 group-hover:scale-105"
+                        className="transition-transform duration-700 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-r from-[var(--color-primary-navy)]/30 to-black/10 transition-opacity group-hover:opacity-40" />
+                      <div className="absolute inset-0 bg-gradient-to-r from-primary/30 to-black/10 transition-opacity group-hover:opacity-40" />
                     </div>
 
                     {/* Specific Services List (Right Side, Column 3) */}
@@ -175,14 +183,26 @@ export function ServicesPage() {
                           <Link
                             key={service.slug}
                             href={`/services/${service.slug}`}
-                            className="group block rounded-sm border border-black/5 bg-[var(--color-surface-soft)] p-6 transition-all hover:border-[var(--color-accent-gold)] hover:bg-white hover:shadow-lg"
+                            className="group block overflow-hidden rounded-sm border border-black/5 bg-surface-soft transition-all hover:border-accent hover:bg-white hover:shadow-lg"
                           >
-                            <h4 className="font-heading text-lg font-bold text-[var(--color-primary-navy)] transition-colors group-hover:text-[var(--color-accent-gold)] mb-2">
-                              {service.title}
-                            </h4>
-                            <p className="text-sm text-[var(--color-text-muted)] line-clamp-2">
-                              {service.description}
-                            </p>
+                            <div className="relative aspect-video overflow-hidden border-b border-black/5">
+                              <ServiceImage
+                                src={service.image}
+                                fallbackId={getCategoryPlaceholder(category.slug)}
+                                alt={service.title}
+                                fill
+                                sizes="200px"
+                                className="transition-transform duration-500 group-hover:scale-105"
+                              />
+                            </div>
+                            <div className="p-6">
+                              <h4 className="font-heading text-lg font-bold text-primary transition-colors group-hover:text-accent mb-2">
+                                {service.title}
+                              </h4>
+                              <p className="text-sm text-muted-foreground line-clamp-2">
+                                {service.description}
+                              </p>
+                            </div>
                           </Link>
                         ))}
                       </div>
@@ -196,6 +216,20 @@ export function ServicesPage() {
         </div>
       </section>
 
+      <section className="bg-white py-12">
+        <div className="container mx-auto px-4">
+          <ImageStrip
+            columns={4}
+            items={[
+              { id: "transport", alt: "Heavy transport" },
+              { id: "machinery", alt: "Machinery rental" },
+              { id: "logistics", alt: "Project logistics" },
+              { id: "hiab", alt: "Hiab services" },
+            ]}
+          />
+        </div>
+      </section>
+
       {/* Qualifications & Safety Section */}
       <section className="bg-white py-20 lg:py-32 border-t border-black/5 relative z-10">
         <div className="container mx-auto px-4">
@@ -203,15 +237,15 @@ export function ServicesPage() {
             {/* Left Column: Heading & Stats */}
             <div className="lg:col-span-5 space-y-10">
               <div>
-                <span className="inline-flex items-center gap-2 rounded-sm bg-[var(--color-primary-navy)]/5 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[var(--color-accent-gold)] border border-[var(--color-primary-navy)]/10 mb-6">
+                <span className="inline-flex items-center gap-2 rounded-sm bg-primary/5 px-4 py-2 text-xs font-bold uppercase tracking-widest text-accent border border-primary/10 mb-6">
                   <ShieldCheck className="h-4 w-4 animate-pulse" />
                   {tSafety("subtitle")}
                 </span>
-                <h2 className="font-heading text-3xl font-bold text-[var(--color-primary-navy)] md:text-5xl leading-tight">
+                <h2 className="font-heading text-3xl font-bold text-primary md:text-5xl leading-tight">
                   {tSafety("title")}
                 </h2>
-                <div className="mt-6 h-1 w-24 bg-[var(--color-accent-gold)]" />
-                <p className="mt-8 text-lg text-[var(--color-text-muted)] leading-relaxed">
+                <div className="mt-6 h-1 w-24 bg-accent" />
+                <p className="mt-8 text-lg text-muted-foreground leading-relaxed">
                   {tSafety("description")}
                 </p>
               </div>
@@ -227,15 +261,15 @@ export function ServicesPage() {
                       whileInView={{ opacity: 1, y: 0 }}
                       viewport={{ once: true }}
                       transition={{ duration: 0.4 }}
-                      className="bg-[var(--color-surface-soft)] rounded-sm border border-black/5 p-6 text-center hover:border-[var(--color-accent-gold)]/30 hover:shadow-md transition-all group"
+                      className="bg-surface-soft rounded-sm border border-black/5 p-6 text-center hover:border-accent/30 hover:shadow-md transition-all group"
                     >
-                      <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-white text-[var(--color-accent-gold)] border border-black/5 shadow-sm mb-4 group-hover:scale-110 transition-transform">
+                      <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-white text-accent border border-black/5 shadow-sm mb-4 group-hover:scale-110 transition-transform">
                         <Icon className="h-5 w-5" />
                       </div>
-                      <span className="block text-3xl font-heading font-black text-[var(--color-primary-navy)] mb-1">
+                      <span className="block text-3xl font-heading font-black text-primary mb-1">
                         {tSafety(`stats.${key}.value`)}
                       </span>
-                      <span className="text-xs font-semibold text-[var(--color-text-muted)] uppercase tracking-wider block leading-tight">
+                      <span className="text-xs font-semibold text-muted-foreground uppercase tracking-wider block leading-tight">
                         {tSafety(`stats.${key}.label`)}
                       </span>
                     </motion.div>
@@ -244,8 +278,11 @@ export function ServicesPage() {
               </div>
             </div>
 
-            {/* Right Column: Dynamic Standards Cards */}
-            <div className="lg:col-span-7 grid sm:grid-cols-2 gap-6">
+            <div className="lg:col-span-7 space-y-8">
+              <div className="relative aspect-16/10 overflow-hidden rounded-sm border border-black/5 shadow-lg">
+                <PlaceholderImage id="quality" alt="Quality standards" fill sizes="(max-width: 1024px) 50vw" />
+              </div>
+              <div className="grid sm:grid-cols-2 gap-6">
               {Array.isArray(standards) && standards.map((standard, index) => {
                 const CardIcon = standardIcons[index] || ShieldCheck;
                 return (
@@ -255,22 +292,23 @@ export function ServicesPage() {
                     whileInView={{ opacity: 1, x: 0 }}
                     viewport={{ once: true }}
                     transition={{ duration: 0.5, delay: index * 0.1 }}
-                    className="group bg-white rounded-sm border border-black/5 p-8 shadow-sm hover:shadow-xl hover:border-[var(--color-accent-gold)] transition-all flex flex-col justify-between"
+                    className="group bg-white rounded-sm border border-black/5 p-8 shadow-sm hover:shadow-xl hover:border-accent transition-all flex flex-col justify-between"
                   >
                     <div>
-                      <div className="inline-flex h-12 w-12 items-center justify-center rounded-sm bg-[var(--color-primary-navy)]/5 text-[var(--color-primary-navy)] group-hover:bg-[var(--color-primary-navy)] group-hover:text-white mb-6 transition-colors duration-300">
+                      <div className="inline-flex h-12 w-12 items-center justify-center rounded-sm bg-primary/5 text-primary group-hover:bg-primary group-hover:text-white mb-6 transition-colors duration-300">
                         <CardIcon className="h-6 w-6" />
                       </div>
-                      <h3 className="font-heading text-xl font-bold text-[var(--color-primary-navy)] mb-4 group-hover:text-[var(--color-accent-gold)] transition-colors">
+                      <h3 className="font-heading text-xl font-bold text-primary mb-4 group-hover:text-accent transition-colors">
                         {standard.title}
                       </h3>
-                      <p className="text-[var(--color-text-muted)] leading-relaxed text-sm">
+                      <p className="text-muted-foreground leading-relaxed text-sm">
                         {standard.desc}
                       </p>
                     </div>
                   </motion.div>
                 );
               })}
+              </div>
             </div>
           </div>
         </div>
@@ -280,13 +318,13 @@ export function ServicesPage() {
       <ClientLogosMarquee />
 
       {/* Why Choose GQS - Section 3 (Odd) */}
-      <section className="bg-[var(--color-primary-navy)] py-20 lg:py-32">
+      <section className="bg-primary py-20 lg:py-32">
         <div className="container mx-auto px-4">
           <div className="flex flex-col items-center text-center">
             <h2 className="font-heading text-3xl font-bold text-white md:text-5xl">
               Why Choose GQS?
             </h2>
-            <div className="mt-6 h-1 w-24 bg-[var(--color-accent-gold)]" />
+            <div className="mt-6 h-1 w-24 bg-accent" />
             <p className="mt-8 max-w-2xl text-lg text-white/70">
               We combine deep industry expertise with a robust operational network to deliver excellence in every project mobilization.
             </p>
@@ -300,9 +338,9 @@ export function ServicesPage() {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ delay: index * 0.05 }}
-                className="flex gap-6 rounded-sm bg-white/5 backdrop-blur-sm p-8 border border-white/10 transition-all hover:border-[var(--color-accent-gold)] hover:shadow-lg"
+                className="flex gap-6 rounded-sm bg-white/5 backdrop-blur-sm p-8 border border-white/10 transition-all hover:border-accent hover:shadow-lg"
               >
-                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-sm bg-[var(--color-accent-gold)] text-[var(--color-primary-navy)] shadow-sm">
+                <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-sm bg-accent text-primary shadow-sm">
                   <item.icon className="h-6 w-6" />
                 </div>
                 <div>
@@ -320,26 +358,32 @@ export function ServicesPage() {
         <div className="container mx-auto px-4">
           <div className="grid gap-16 lg:grid-cols-2 lg:items-center">
             <div>
-              <h2 className="font-heading text-3xl font-bold text-[var(--color-primary-navy)] md:text-5xl leading-tight">
+              <h2 className="font-heading text-3xl font-bold text-primary md:text-5xl leading-tight">
                 Specialized Support for Critical Industries
               </h2>
-              <p className="mt-8 text-lg text-[var(--color-text-muted)]">
+              <p className="mt-8 text-lg text-muted-foreground">
                 GQS supports Saudi Arabia's most vital sectors with precision logistics and high-performance equipment.
               </p>
               <div className="mt-12">
                 <Link
                   href="/industries"
-                  className="inline-flex items-center gap-3 text-lg font-bold text-[var(--color-primary-navy)] transition-all hover:gap-5 group"
+                  className="inline-flex items-center gap-3 text-lg font-bold text-primary transition-all hover:gap-5 group"
                 >
-                  <span className="border-b-2 border-transparent group-hover:border-[var(--color-accent-gold)]">Explore Industries</span>
-                  <ArrowRight className="h-6 w-6 text-[var(--color-accent-gold)] transition-transform group-hover:translate-x-1" />
+                  <span className="border-b-2 border-transparent group-hover:border-accent">Explore Industries</span>
+                  <ArrowRight className="h-6 w-6 text-accent transition-transform group-hover:translate-x-1" />
                 </Link>
               </div>
             </div>
             <div className="grid grid-cols-2 gap-4">
-              {industries.map((industry) => (
-                <div key={industry} className="rounded-sm bg-[var(--color-surface-soft)] border border-black/5 p-8 transition-all hover:bg-[var(--color-primary-navy)] hover:text-white group cursor-default">
-                  <h4 className="text-lg font-bold text-[var(--color-primary-navy)] group-hover:text-white transition-colors">{industry}</h4>
+              {industries.map((industry, index) => (
+                <div key={industry} className="group relative overflow-hidden rounded-sm border border-black/5 bg-surface-soft transition-all hover:shadow-xl cursor-default min-h-[140px]">
+                  <div className="absolute inset-0 opacity-40 group-hover:opacity-25 transition-opacity">
+                    <PlaceholderImage id={getIndustryPlaceholder(index)} alt={industry} fill />
+                  </div>
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent group-hover:from-primary" />
+                  <div className="relative z-10 flex h-full min-h-[140px] items-end p-6">
+                    <h4 className="text-lg font-bold text-white">{industry}</h4>
+                  </div>
                 </div>
               ))}
             </div>
@@ -348,36 +392,36 @@ export function ServicesPage() {
       </section>
 
       {/* Operational Areas - Section 5 (Odd) */}
-      <section className="bg-[var(--color-primary-navy)] py-20 lg:py-32 relative overflow-hidden">
+      <section className="bg-primary py-20 lg:py-32 relative overflow-hidden">
         {/* Background Grid */}
         <div className="absolute inset-0 opacity-10 bg-[url('/grid-pattern.svg')] bg-center" />
         
         {/* Animated Radar/Map UI Graphic */}
         <div className="absolute top-1/2 left-1/2 lg:left-3/4 -translate-y-1/2 -translate-x-1/2 w-[600px] h-[600px] md:w-[800px] md:h-[800px] pointer-events-none opacity-20">
-          <div className="absolute inset-0 rounded-full border border-[var(--color-accent-gold)]/30" />
-          <div className="absolute inset-[15%] rounded-full border border-[var(--color-accent-gold)]/20" />
-          <div className="absolute inset-[30%] rounded-full border border-[var(--color-accent-gold)]/40 border-dashed" />
-          <div className="absolute inset-[45%] rounded-full border border-[var(--color-accent-gold)]/20" />
+          <div className="absolute inset-0 rounded-full border border-accent/30" />
+          <div className="absolute inset-[15%] rounded-full border border-accent/20" />
+          <div className="absolute inset-[30%] rounded-full border border-accent/40 border-dashed" />
+          <div className="absolute inset-[45%] rounded-full border border-accent/20" />
           
           {/* Radar Sweep Animation */}
           <motion.div
             animate={{ rotate: 360 }}
             transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
-            className="absolute inset-[15%] rounded-full border-t-2 border-r-2 border-[var(--color-accent-gold)] shadow-[0_0_30px_var(--color-accent-gold)] opacity-50"
+            className="absolute inset-[15%] rounded-full border-t-2 border-r-2 border-accent shadow-[0_0_30px_var(--color-accent)] opacity-50"
           />
           
           {/* Glowing Epicenter (Dammam HQ) */}
-          <div className="absolute top-1/2 left-1/2 w-4 h-4 bg-[var(--color-accent-gold)] rounded-full -translate-x-1/2 -translate-y-1/2 shadow-[0_0_20px_var(--color-accent-gold)]" />
+          <div className="absolute top-1/2 left-1/2 w-4 h-4 bg-accent rounded-full -translate-x-1/2 -translate-y-1/2 shadow-[0_0_20px_var(--color-accent)]" />
           <motion.div 
             animate={{ scale: [1, 2, 3], opacity: [0.5, 0, 0] }}
             transition={{ duration: 2, repeat: Infinity }}
-            className="absolute top-1/2 left-1/2 w-8 h-8 bg-[var(--color-accent-gold)] rounded-full -translate-x-1/2 -translate-y-1/2"
+            className="absolute top-1/2 left-1/2 w-8 h-8 bg-accent rounded-full -translate-x-1/2 -translate-y-1/2"
           />
 
           {/* Random Map Nodes representing cities */}
           <div className="absolute top-[30%] left-[20%] w-3 h-3 bg-white rounded-full shadow-[0_0_10px_white]" />
           <div className="absolute top-[60%] left-[80%] w-2 h-2 bg-white rounded-full shadow-[0_0_10px_white]" />
-          <div className="absolute top-[80%] left-[40%] w-3 h-3 bg-[var(--color-accent-gold)] rounded-full shadow-[0_0_10px_var(--color-accent-gold)]" />
+          <div className="absolute top-[80%] left-[40%] w-3 h-3 bg-accent rounded-full shadow-[0_0_10px_var(--color-accent)]" />
           <div className="absolute top-[20%] left-[70%] w-2 h-2 bg-white rounded-full shadow-[0_0_10px_white]" />
         </div>
 
@@ -387,14 +431,14 @@ export function ServicesPage() {
             {/* Text Content (Left) */}
             <div className="lg:col-span-5 text-center lg:text-left">
               <Reveal direction="right">
-                <div className="inline-flex items-center gap-2 rounded-sm bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-widest text-[var(--color-accent-gold)] border border-white/10 mb-6">
+                <div className="inline-flex items-center gap-2 rounded-sm bg-white/5 px-4 py-2 text-xs font-bold uppercase tracking-widest text-accent border border-white/10 mb-6">
                   <Globe className="h-4 w-4" />
                   Regional Logistics Network
                 </div>
                 <h2 className="font-heading text-4xl font-bold text-white md:text-5xl leading-tight">
                   Unmatched Operational Coverage
                 </h2>
-                <div className="mx-auto lg:mx-0 mt-6 h-1 w-24 bg-[var(--color-accent-gold)]" />
+                <div className="mx-auto lg:mx-0 mt-6 h-1 w-24 bg-accent" />
                 <p className="mt-8 text-lg text-white/70 leading-relaxed">
                   GQS maintains a powerful logistics network covering all major industrial hubs in Saudi Arabia. From specialized trans-shipments in Dammam to remote site mobilizations across the GCC, we guarantee rapid deployment.
                 </p>
@@ -406,15 +450,15 @@ export function ServicesPage() {
               <div className="grid grid-cols-2 sm:grid-cols-3 gap-4">
                 {cities.map((city, index) => (
                   <Reveal key={city} direction="up" delay={index * 0.05}>
-                    <div className="group relative overflow-hidden rounded-sm bg-white/5 backdrop-blur-md p-6 text-center border border-white/10 transition-all hover:-translate-y-1 hover:shadow-xl hover:border-[var(--color-accent-gold)] cursor-default h-full flex flex-col items-center justify-center">
+                    <div className="group relative overflow-hidden rounded-sm bg-white/5 backdrop-blur-md p-6 text-center border border-white/10 transition-all hover:-translate-y-1 hover:shadow-xl hover:border-accent cursor-default h-full flex flex-col items-center justify-center">
                       <div className="absolute top-0 right-0 p-2 opacity-0 group-hover:opacity-100 transition-opacity">
                         <motion.div 
                           animate={{ scale: [1, 1.5, 1] }}
                           transition={{ duration: 1.5, repeat: Infinity }}
-                          className="w-2 h-2 rounded-full bg-[var(--color-accent-gold)]"
+                          className="w-2 h-2 rounded-full bg-accent"
                         />
                       </div>
-                      <MapPin className="mx-auto h-8 w-8 text-[var(--color-accent-gold)] transition-transform group-hover:scale-110 mb-3" />
+                      <MapPin className="mx-auto h-8 w-8 text-accent transition-transform group-hover:scale-110 mb-3" />
                       <h3 className="font-bold text-white text-sm md:text-base leading-tight">{city}</h3>
                     </div>
                   </Reveal>
@@ -427,11 +471,15 @@ export function ServicesPage() {
       </section>
 
       {/* CTA Section - Section 6 (Even) */}
-      <section className="bg-[var(--color-surface-soft)] py-20 lg:py-32 relative">
+      <section className="bg-surface-soft py-20 lg:py-32 relative">
         <div className="container mx-auto px-4">
-          <div className="relative rounded-sm bg-gradient-to-r from-[var(--color-accent-gold)] via-blue-500 to-[var(--color-primary-navy)] p-[2px] shadow-2xl hover:shadow-[0_0_40px_rgba(201,160,80,0.2)] transition-shadow duration-500">
-            <div className="bg-[var(--color-primary-navy)] rounded-sm p-12 md:p-20 text-center relative overflow-hidden h-full w-full">
-              <div className="absolute -top-32 -right-32 w-96 h-96 bg-[var(--color-accent-gold)] rounded-full mix-blend-screen filter blur-[120px] opacity-20" />
+          <div className="relative rounded-sm bg-gradient-to-r from-accent via-blue-500 to-primary p-[2px] shadow-2xl hover:shadow-[0_0_40px_rgba(201,160,80,0.2)] transition-shadow duration-500">
+            <div className="bg-primary rounded-sm p-12 md:p-20 text-center relative overflow-hidden h-full w-full">
+              <div className="absolute inset-0 opacity-25">
+                <PlaceholderImage id="heroServices" alt="" fill />
+              </div>
+              <div className="absolute inset-0 bg-primary/85" />
+              <div className="absolute -top-32 -right-32 w-96 h-96 bg-accent rounded-full mix-blend-screen filter blur-[120px] opacity-20" />
               <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-blue-500 rounded-full mix-blend-screen filter blur-[120px] opacity-20" />
               
               <h2 className="font-heading text-3xl font-bold text-white md:text-5xl mb-6 relative z-10">
@@ -443,13 +491,13 @@ export function ServicesPage() {
               <div className="flex flex-wrap justify-center gap-6 relative z-10">
                 <Link
                   href="/request-a-quote"
-                  className="inline-flex items-center justify-center rounded-sm bg-[var(--color-accent-gold)] px-10 py-5 text-sm font-bold uppercase tracking-wider text-[var(--color-primary-navy)] transition-all hover:brightness-110 shadow-[0_0_20px_rgba(201,160,80,0.3)] hover:-translate-y-1"
+                  className="inline-flex items-center justify-center rounded-sm bg-accent px-10 py-5 text-sm font-bold uppercase tracking-wider text-primary transition-all hover:brightness-110 shadow-[0_0_20px_rgba(201,160,80,0.3)] hover:-translate-y-1"
                 >
                   Request a Quote
                 </Link>
                 <Link
                   href="/contact-us"
-                  className="inline-flex items-center justify-center rounded-sm border-2 border-white/20 px-10 py-5 text-sm font-bold uppercase tracking-wider text-white transition-all hover:bg-white hover:text-[var(--color-primary-navy)] hover:-translate-y-1"
+                  className="inline-flex items-center justify-center rounded-sm border-2 border-white/20 px-10 py-5 text-sm font-bold uppercase tracking-wider text-white transition-all hover:bg-white hover:text-primary hover:-translate-y-1"
                 >
                   Contact Us
                 </Link>

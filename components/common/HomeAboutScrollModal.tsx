@@ -86,9 +86,9 @@ export function HomeAboutScrollModal({ targetSectionId }: Props) {
         {/* Content Wrapper */}
         <div className="flex flex-col md:flex-row h-full max-h-[90vh] md:max-h-[80vh]">
           {/* Image Section */}
-          <div className="relative h-48 sm:h-64 w-full md:h-auto md:w-3/5 md:flex-shrink-0">
+          <div className="relative h-48 sm:h-64 w-full md:h-auto md:w-3/5 md:shrink-0">
             <Image
-              src="/images/gqs_industrial_ad.png"
+              src="/assets/images/ph_transport.png"
               alt="GQS Industrial Equipment & Transport"
               fill
               className="object-cover"
@@ -100,7 +100,7 @@ export function HomeAboutScrollModal({ targetSectionId }: Props) {
             
             {/* Overlay Text on Image */}
             <div className="absolute bottom-5 left-5 right-5 text-white md:bottom-8 md:left-8">
-              <p className="mb-1.5 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-[var(--color-accent-gold)]">
+              <p className="mb-1.5 text-[10px] sm:text-xs font-bold uppercase tracking-widest text-accent">
                 Excellence in Action
               </p>
               <h3 className="text-xl font-black leading-tight sm:text-2xl md:text-3xl lg:text-4xl">
@@ -116,7 +116,7 @@ export function HomeAboutScrollModal({ targetSectionId }: Props) {
                 <p className="text-[10px] font-bold uppercase tracking-[0.32em] text-gray-400">
                   Gulf Quality Structure
                 </p>
-                <h4 className="mt-1.5 sm:mt-2 text-lg sm:text-xl font-black uppercase text-[var(--color-primary-navy)]">
+                <h4 className="mt-1.5 sm:mt-2 text-lg sm:text-xl font-black uppercase text-primary">
                   Your Reliable Logistics Partner
                 </h4>
                 <p className="mt-2 sm:mt-3 text-xs sm:text-sm leading-relaxed text-gray-600">
@@ -128,9 +128,9 @@ export function HomeAboutScrollModal({ targetSectionId }: Props) {
                 <div className="rounded-xl border border-gray-100 bg-gray-50/50 p-4 transition-colors hover:bg-gray-50">
                   <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400">Contact</p>
                   <div className="mt-2 space-y-1">
-                    <p className="text-xs sm:text-sm font-bold text-[var(--color-primary-navy)]">+966 561811920</p>
-                    <p className="text-xs sm:text-sm font-bold text-[var(--color-primary-navy)]">+971 544322076</p>
-                    <p className="text-xs sm:text-sm font-medium text-[var(--color-primary-navy)]">trade@gqstransport.com</p>
+                    <p className="text-xs sm:text-sm font-bold text-primary">+966 561811920</p>
+                    <p className="text-xs sm:text-sm font-bold text-primary">+971 544322076</p>
+                    <p className="text-xs sm:text-sm font-medium text-primary">trade@gqstransport.com</p>
                   </div>
                 </div>
               </div>
@@ -139,13 +139,13 @@ export function HomeAboutScrollModal({ targetSectionId }: Props) {
             <div className="mt-6 sm:mt-8 flex flex-col gap-2 sm:gap-3">
               <a
                 href="/services"
-                className="group relative inline-flex w-full items-center justify-center overflow-hidden rounded-lg bg-[var(--color-primary-navy)] px-4 py-3 sm:px-6 sm:py-4 text-xs font-bold tracking-widest text-white transition-all hover:shadow-lg hover:shadow-[var(--color-primary-navy)]/30"
+                className="group relative inline-flex w-full items-center justify-center overflow-hidden rounded-lg bg-primary px-4 py-3 sm:px-6 sm:py-4 text-xs font-bold tracking-widest text-white transition-all hover:shadow-lg hover:shadow-primary/30"
               >
                 <span className="relative z-10 flex items-center gap-2">
                   EXPLORE SERVICES
                   <ExternalLink className="h-4 w-4 transition-transform group-hover:translate-x-1" />
                 </span>
-                <div className="absolute inset-0 z-0 h-full w-full translate-x-[-100%] bg-[var(--color-accent-gold)] transition-transform duration-300 ease-in-out group-hover:translate-x-0" />
+                <div className="absolute inset-0 z-0 h-full w-full translate-x-[-100%] bg-accent transition-transform duration-300 ease-in-out group-hover:translate-x-0" />
               </a>
               <button
                 type="button"

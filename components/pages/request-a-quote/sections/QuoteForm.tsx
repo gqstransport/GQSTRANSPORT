@@ -83,7 +83,7 @@ export function QuoteForm() {
   }
 
   return (
-    <section className="bg-[var(--color-surface-soft)] py-24 lg:py-32 overflow-hidden">
+    <section className="bg-surface-soft py-24 lg:py-32 overflow-hidden">
       <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
         <Reveal direction="up">
           <form onSubmit={onSubmit} className="bg-white p-8 lg:p-16 shadow-2xl rounded-sm border border-gray-100 space-y-12 relative overflow-hidden">
@@ -91,7 +91,7 @@ export function QuoteForm() {
             <div className="absolute top-0 left-0 w-full h-2 gradient-line" />
 
             <div className="space-y-4 text-center">
-              <h2 className="text-3xl font-black text-[var(--color-primary-navy)] uppercase tracking-tight">Project Details Form</h2>
+              <h2 className="text-3xl font-black text-primary uppercase tracking-tight">Project Details Form</h2>
               <p className="text-gray-400 font-medium text-sm uppercase tracking-widest">Please fill out the technical requirements below</p>
             </div>
 
@@ -121,7 +121,7 @@ export function QuoteForm() {
                       value={name}
                       onChange={(e) => setName(e.target.value)}
                       placeholder="John Doe"
-                      className="w-full bg-gray-50 border border-gray-100 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-[var(--color-accent-gold)] transition-colors"
+                      className="w-full bg-gray-50 border border-gray-100 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-accent transition-colors"
                     />
                   </div>
                 </div>
@@ -137,7 +137,7 @@ export function QuoteForm() {
                       value={company}
                       onChange={(e) => setCompany(e.target.value)}
                       placeholder="Industrial Corp"
-                      className="w-full bg-gray-50 border border-gray-100 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-[var(--color-accent-gold)] transition-colors"
+                      className="w-full bg-gray-50 border border-gray-100 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-accent transition-colors"
                     />
                   </div>
                 </div>
@@ -154,7 +154,7 @@ export function QuoteForm() {
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="john@company.com"
-                      className="w-full bg-gray-50 border border-gray-100 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-[var(--color-accent-gold)] transition-colors"
+                      className="w-full bg-gray-50 border border-gray-100 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-accent transition-colors"
                     />
                   </div>
                 </div>
@@ -170,7 +170,7 @@ export function QuoteForm() {
                       value={phone}
                       onChange={(e) => setPhone(e.target.value)}
                       placeholder="+966 561811920"
-                      className="w-full bg-gray-50 border border-gray-100 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-[var(--color-accent-gold)] transition-colors"
+                      className="w-full bg-gray-50 border border-gray-100 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-accent transition-colors"
                     />
                   </div>
                 </div>
@@ -188,7 +188,7 @@ export function QuoteForm() {
                       required
                       value={service}
                       onChange={(e) => setService(e.target.value)}
-                      className="w-full bg-gray-50 border border-gray-100 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-[var(--color-accent-gold)] transition-colors appearance-none"
+                      className="w-full bg-gray-50 border border-gray-100 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-accent transition-colors appearance-none"
                     >
                       <option>Heavy Transport</option>
                       <option>Machinery Rental</option>
@@ -208,7 +208,7 @@ export function QuoteForm() {
                       value={equipment}
                       onChange={(e) => setEquipment(e.target.value)}
                       placeholder="e.g. 50T Lowbed, 20T Excavator"
-                      className="w-full bg-gray-50 border border-gray-100 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-[var(--color-accent-gold)] transition-colors"
+                      className="w-full bg-gray-50 border border-gray-100 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-accent transition-colors"
                     />
                   </div>
                 </div>
@@ -228,7 +228,7 @@ export function QuoteForm() {
                       value={pickupLocation}
                       onChange={(e) => setPickupLocation(e.target.value)}
                       placeholder="Dammam Port"
-                      className="w-full bg-gray-50 border border-gray-100 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-[var(--color-accent-gold)] transition-colors"
+                      className="w-full bg-gray-50 border border-gray-100 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-accent transition-colors"
                     />
                   </div>
                 </div>
@@ -244,7 +244,7 @@ export function QuoteForm() {
                       value={dropoffLocation}
                       onChange={(e) => setDropoffLocation(e.target.value)}
                       placeholder="Riyadh Site B"
-                      className="w-full bg-gray-50 border border-gray-100 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-[var(--color-accent-gold)] transition-colors"
+                      className="w-full bg-gray-50 border border-gray-100 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-accent transition-colors"
                     />
                   </div>
                 </div>
@@ -264,7 +264,7 @@ export function QuoteForm() {
                       value={schedule}
                       onChange={(e) => setSchedule(e.target.value)}
                       placeholder="e.g. 2 Weeks, Starting June 1st"
-                      className="w-full bg-gray-50 border border-gray-100 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-[var(--color-accent-gold)] transition-colors"
+                      className="w-full bg-gray-50 border border-gray-100 rounded-sm py-4 pl-12 pr-4 text-sm focus:outline-none focus:border-accent transition-colors"
                     />
                   </div>
                 </div>
@@ -277,7 +277,7 @@ export function QuoteForm() {
                     value={notes}
                     onChange={(e) => setNotes(e.target.value)}
                     placeholder="Any extra context for our team..."
-                    className="w-full bg-gray-50 border border-gray-100 rounded-sm py-4 px-4 text-sm focus:outline-none focus:border-[var(--color-accent-gold)] transition-colors resize-none"
+                    className="w-full bg-gray-50 border border-gray-100 rounded-sm py-4 px-4 text-sm focus:outline-none focus:border-accent transition-colors resize-none"
                   />
                 </div>
                 <div className="space-y-2">
@@ -301,7 +301,7 @@ export function QuoteForm() {
               <button
                 type="submit"
                 disabled={loading}
-                className="w-full group bg-[var(--color-primary-navy)] text-white py-6 rounded-sm font-black uppercase tracking-[0.3em] text-sm hover:bg-[var(--color-accent-gold)] hover:text-[var(--color-primary-navy)] transition-all duration-500 shadow-2xl flex items-center justify-center gap-4 active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none"
+                className="w-full group bg-primary text-white py-6 rounded-sm font-black uppercase tracking-[0.3em] text-sm hover:bg-accent hover:text-primary transition-all duration-500 shadow-2xl flex items-center justify-center gap-4 active:scale-[0.98] disabled:opacity-60 disabled:pointer-events-none"
               >
                 {loading ? "Submitting…" : "Request Technical Quote"}
                 <ChevronRight className="h-5 w-5 group-hover:translate-x-2 transition-transform" />
