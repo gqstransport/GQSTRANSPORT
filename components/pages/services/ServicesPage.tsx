@@ -173,7 +173,7 @@ export function ServicesPage() {
                         sizes="(max-width: 1024px) 100vw, 25vw"
                         className="transition-transform duration-700 group-hover:scale-105"
                       />
-                      <div className="absolute inset-0 bg-gradient-to-r from-primary/30 to-black/10 transition-opacity group-hover:opacity-40" />
+                      <div className="absolute inset-0 bg-gradient-to-r from-primary/30 to-black/10 opacity-100 transition-opacity duration-500 group-hover:opacity-0" />
                     </div>
 
                     {/* Specific Services List (Right Side, Column 3) */}
@@ -276,12 +276,15 @@ export function ServicesPage() {
                   );
                 })}
               </div>
+              
+              {/* Image moved here to fill the left empty space */}
+              <div className="relative aspect-16/10 overflow-hidden rounded-sm border border-black/5 shadow-lg mt-8 group">
+                <PlaceholderImage id="quality" alt="Quality standards" fill sizes="(max-width: 1024px) 50vw" />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-100 group-hover:opacity-0 transition-opacity duration-500" />
+              </div>
             </div>
 
-            <div className="lg:col-span-7 space-y-8">
-              <div className="relative aspect-16/10 overflow-hidden rounded-sm border border-black/5 shadow-lg">
-                <PlaceholderImage id="quality" alt="Quality standards" fill sizes="(max-width: 1024px) 50vw" />
-              </div>
+            <div className="lg:col-span-7">
               <div className="grid sm:grid-cols-2 gap-6">
               {Array.isArray(standards) && standards.map((standard, index) => {
                 const CardIcon = standardIcons[index] || ShieldCheck;
@@ -377,10 +380,10 @@ export function ServicesPage() {
             <div className="grid grid-cols-2 gap-4">
               {industries.map((industry, index) => (
                 <div key={industry} className="group relative overflow-hidden rounded-sm border border-black/5 bg-surface-soft transition-all hover:shadow-xl cursor-default min-h-[140px]">
-                  <div className="absolute inset-0 opacity-40 group-hover:opacity-25 transition-opacity">
+                  <div className="absolute inset-0 opacity-40 group-hover:opacity-100 transition-all duration-700 group-hover:scale-110">
                     <PlaceholderImage id={getIndustryPlaceholder(index)} alt={industry} fill />
                   </div>
-                  <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent group-hover:from-primary" />
+                  <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-primary/20 to-transparent opacity-100 group-hover:opacity-0 transition-opacity duration-500" />
                   <div className="relative z-10 flex h-full min-h-[140px] items-end p-6">
                     <h4 className="text-lg font-bold text-white">{industry}</h4>
                   </div>

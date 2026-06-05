@@ -68,21 +68,21 @@ export async function HomeMachineryRental() {
                 <div className="space-y-4">
                   <div className="aspect-square relative rounded-sm overflow-hidden group shadow-2xl">
                     <Image src="/assets/images/image_4.jpeg" alt="Machinery" fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
-                    <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-100 group-hover:opacity-0 transition-opacity duration-500" />
                   </div>
                   <div className="aspect-3/4 relative rounded-sm overflow-hidden group shadow-2xl">
-                    <Image src="/assets/images/fleet_excavator.png" alt="Machinery" fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
-                    <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors" />
+                    <Image src="/assets/images/home_machinery_new.png" alt="Machinery" fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-100 group-hover:opacity-0 transition-opacity duration-500" />
                   </div>
                 </div>
                 <div className="space-y-4 pt-12">
                   <div className="aspect-3/4 relative rounded-sm overflow-hidden group shadow-2xl">
                     <Image src="/assets/images/image_12.jpeg" alt="Machinery" fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
-                    <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-100 group-hover:opacity-0 transition-opacity duration-500" />
                   </div>
                   <div className="aspect-square relative rounded-sm overflow-hidden group shadow-2xl">
                     <Image src="/assets/images/image_6.jpeg" alt="Machinery" fill sizes="(max-width: 1024px) 50vw, 25vw" className="object-cover transition-transform duration-700 group-hover:scale-110" />
-                    <div className="absolute inset-0 bg-black/20 group-hover:bg-transparent transition-colors" />
+                    <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-100 group-hover:opacity-0 transition-opacity duration-500" />
                   </div>
                 </div>
               </div>

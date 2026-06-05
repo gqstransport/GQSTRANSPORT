@@ -48,7 +48,7 @@ export async function AboutCompanyOverview() {
             <div className="relative">
               <div className="relative rounded-sm overflow-hidden shadow-2xl z-10">
                 <Image
-                  src="/assets/images/image-t1.png"
+                  src="/assets/images/about_company_new.png"
                   alt="Company Overview"
                   width={800}
                   height={800}

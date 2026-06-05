@@ -10,14 +10,14 @@ export async function AboutFounderMessage() {
     <section className="bg-white py-20 lg:py-32 overflow-hidden border-y border-gray-100 relative">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid lg:grid-cols-12 gap-16 items-center">
-          
+
           {/* Left Column: Quote Content */}
           <div className="lg:col-span-7 space-y-8 text-left">
             <Reveal direction="right">
               <div className="inline-flex h-14 w-14 items-center justify-center rounded-sm bg-primary/5 text-accent mb-4">
                 <Quote className="h-6 w-6 fill-current" />
               </div>
-              
+
               <div className="space-y-6">
                 <h2 className="font-heading text-2xl lg:text-3xl font-black text-primary uppercase tracking-tight">
                   {t("title")}

@@ -21,13 +21,13 @@ export async function AboutVisionMission() {
         </Reveal>
 
         <div className="mb-16 grid grid-cols-1 sm:grid-cols-2 gap-6">
-          <div className="relative aspect-16/10 overflow-hidden rounded-sm border border-white/10">
+          <div className="relative aspect-16/10 overflow-hidden rounded-sm border border-white/10 group">
             <PlaceholderImage id="vision" alt="Vision" fill />
-            <div className="absolute inset-0 bg-primary/50" />
+            <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-100 group-hover:opacity-0 transition-opacity duration-500" />
           </div>
-          <div className="relative aspect-16/10 overflow-hidden rounded-sm border border-white/10">
+          <div className="relative aspect-16/10 overflow-hidden rounded-sm border border-white/10 group">
             <PlaceholderImage id="mission" alt="Mission" fill />
-            <div className="absolute inset-0 bg-primary/50" />
+            <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-100 group-hover:opacity-0 transition-opacity duration-500" />
           </div>
         </div>
 

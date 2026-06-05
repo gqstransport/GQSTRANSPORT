@@ -14,7 +14,7 @@ export async function AppFooter() {
       {/* Cinematic Background Image */}
       <div className="absolute inset-0 z-0 pointer-events-none">
         <Image
-          src="/assets/images/quality_action_3_1780042023758.png"
+          src="/assets/images/about_company_new.png"
           alt="GQS Footer Background"
           fill
           className="object-cover opacity-30 mix-blend-luminosity"

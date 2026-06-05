@@ -46,7 +46,7 @@ export async function HomeHiabBoomTruck() {
           <div className="lg:col-span-7">
             <div className="relative aspect-16/10 rounded-sm overflow-hidden shadow-2xl mb-8 group">
               <Image 
-                src="/assets/images/image_8.png" 
+                src="/assets/images/home_hiab_new.png" 
                 alt="Hiab Truck" 
                 fill 
                 sizes="(max-width: 1024px) 100vw, 50vw"

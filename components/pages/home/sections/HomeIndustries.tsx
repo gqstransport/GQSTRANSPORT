@@ -1,11 +1,11 @@
 import { getTranslations } from "next-intl/server";
-import { 
-  Droplets, 
-  Construction, 
-  Factory, 
-  Anchor, 
-  Cpu, 
-  HardHat 
+import {
+  Droplets,
+  Construction,
+  Factory,
+  Anchor,
+  Cpu,
+  HardHat
 } from "lucide-react";
 import { Reveal, StaggerContainer, StaggerItem } from "@/components/ui/motion-reveal";
 import { PlaceholderImage } from "@/components/ui/PlaceholderImage";
@@ -54,12 +54,12 @@ export async function HomeIndustries() {
               return (
                 <StaggerItem key={key}>
                   <div className="group relative bg-surface-soft p-12 border border-border rounded-sm overflow-hidden hover:shadow-[0_20px_50px_rgba(0,0,0,0.1)] transition-all duration-700 h-full">
-                    <div className="absolute inset-x-0 top-0 h-28 overflow-hidden opacity-40 group-hover:opacity-20 transition-opacity duration-700">
+                    <div className="absolute inset-x-0 top-0 h-28 overflow-hidden  group-hover:opacity-20 transition-opacity duration-700">
                       <PlaceholderImage id={industryImages[key]} alt={t(`items.${key}.title`)} fill className="object-cover" />
                     </div>
                     {/* Background Hover Effect - Sophisticated Reveal */}
                     <div className="absolute inset-0 bg-primary scale-y-0 group-hover:scale-y-100 origin-bottom transition-transform duration-700 ease-out" />
-                    
+
                     <div className="relative z-10 space-y-8">
                       <div className="flex h-16 w-16 items-center justify-center rounded-sm bg-white text-primary group-hover:bg-accent transition-all duration-500 shadow-sm group-hover:rotate-12">
                         <Icon className="h-10 w-10" />
@@ -73,13 +73,13 @@ export async function HomeIndustries() {
                         </p>
                       </div>
                     </div>
-                    
+
                     {/* Corner Decoration */}
                     <div className="absolute top-0 right-0 w-24 h-24 bg-accent/5 group-hover:bg-accent/20 rounded-bl-[100%] transition-all duration-700" />
-                    
+
                     {/* Hover Arrow */}
                     <div className="absolute bottom-8 right-8 text-accent opacity-0 group-hover:opacity-100 group-hover:translate-x-2 transition-all duration-500">
-                       <span className="text-sm font-bold uppercase tracking-widest">Learn More →</span>
+                      <span className="text-sm font-bold uppercase tracking-widest">Learn More →</span>
                     </div>
                   </div>
                 </StaggerItem>
