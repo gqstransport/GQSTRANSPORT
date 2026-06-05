@@ -14,7 +14,7 @@ export async function ContactMap() {
             loading="lazy"
             referrerPolicy="no-referrer-when-downgrade"
           />
-          <div className="absolute top-8 left-8 p-6 bg-primary text-white rounded-sm shadow-2xl border border-white/5 space-y-4 max-w-xs">
+          <div className="absolute top-8 right-8 p-6 bg-primary text-white rounded-sm shadow-2xl border border-white/5 space-y-4 max-w-xs">
             <h3 className="text-xl font-black uppercase tracking-tight">Main HQ</h3>
             <p className="text-sm opacity-60 leading-relaxed font-medium">
               Gulf Quality Structures Est.<br />

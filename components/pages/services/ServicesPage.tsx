@@ -140,78 +140,78 @@ export function ServicesPage() {
                     transition={{ duration: 0.5 }}
                     className="bg-white rounded-sm border border-black/5 overflow-hidden shadow-xl"
                   >
-                  <div className="grid lg:grid-cols-12">
-                    {/* Category Details (Left Side) */}
-                    <div className="lg:col-span-4 bg-primary p-10 text-white flex flex-col justify-between">
-                      <div>
-                        <div className="inline-flex h-16 w-16 items-center justify-center rounded-sm bg-white/10 text-accent mb-8">
-                          <Icon className="h-8 w-8" />
+                    <div className="grid lg:grid-cols-12">
+                      {/* Category Details (Left Side) */}
+                      <div className="lg:col-span-4 bg-primary p-10 text-white flex flex-col justify-between">
+                        <div>
+                          <div className="inline-flex h-16 w-16 items-center justify-center rounded-sm bg-white/10 text-accent mb-8">
+                            <Icon className="h-8 w-8" />
+                          </div>
+                          <h3 className="font-heading text-3xl font-bold mb-4">
+                            {category.title}
+                          </h3>
+                          <p className="text-white/80 text-lg leading-relaxed mb-8">
+                            {category.description}
+                          </p>
                         </div>
-                        <h3 className="font-heading text-3xl font-bold mb-4">
-                          {category.title}
-                        </h3>
-                        <p className="text-white/80 text-lg leading-relaxed mb-8">
-                          {category.description}
-                        </p>
+                        <Link
+                          href={`/services/${category.slug}`}
+                          className="group inline-flex items-center gap-3 text-accent font-bold uppercase tracking-wider transition-all"
+                        >
+                          <span>View Category Overview</span>
+                          <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-2" />
+                        </Link>
                       </div>
-                      <Link
-                        href={`/services/${category.slug}`}
-                        className="group inline-flex items-center gap-3 text-accent font-bold uppercase tracking-wider transition-all"
-                      >
-                        <span>View Category Overview</span>
-                        <ArrowRight className="h-5 w-5 transition-transform group-hover:translate-x-2" />
-                      </Link>
-                    </div>
 
-                    {/* Middle Equipment Image Panel (Column 2) */}
-                    <div className="lg:col-span-3 relative min-h-[300px] lg:min-h-full w-full overflow-hidden group bg-surface-soft">
-                      <ServiceImage
-                        src={category.image}
-                        fallbackId={getCategoryPlaceholder(category.slug)}
-                        alt={categoryAltTexts[category.slug] || "GQS Services"}
-                        fill
-                        sizes="(max-width: 1024px) 100vw, 25vw"
-                        className="transition-transform duration-700 group-hover:scale-105"
-                      />
-                      <div className="absolute inset-0 bg-gradient-to-r from-primary/30 to-black/10 opacity-100 transition-opacity duration-500 group-hover:opacity-0" />
-                    </div>
+                      {/* Middle Equipment Image Panel (Column 2) */}
+                      <div className="lg:col-span-3 relative min-h-[300px] lg:min-h-full w-full overflow-hidden group bg-surface-soft">
+                        <ServiceImage
+                          src={category.image}
+                          fallbackId={getCategoryPlaceholder(category.slug)}
+                          alt={categoryAltTexts[category.slug] || "GQS Services"}
+                          fill
+                          sizes="(max-width: 1024px) 100vw, 25vw"
+                          className="transition-transform duration-700 group-hover:scale-105"
+                        />
+                        <div className="absolute inset-0 bg-gradient-to-r from-primary/30 to-black/10 opacity-100 transition-opacity duration-500 group-hover:opacity-0" />
+                      </div>
 
-                    {/* Specific Services List (Right Side, Column 3) */}
-                    <div className="lg:col-span-5 p-10 bg-white flex flex-col justify-center">
-                      <div className="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
-                        {category.services.map((service) => (
-                          <Link
-                            key={service.slug}
-                            href={`/services/${service.slug}`}
-                            className="group block overflow-hidden rounded-sm border border-black/5 bg-surface-soft transition-all hover:border-accent hover:bg-white hover:shadow-lg"
-                          >
-                            <div className="relative aspect-video overflow-hidden border-b border-black/5">
-                              <ServiceImage
-                                src={service.image}
-                                fallbackId={getCategoryPlaceholder(category.slug)}
-                                alt={service.title}
-                                fill
-                                sizes="200px"
-                                className="transition-transform duration-500 group-hover:scale-105"
-                              />
-                            </div>
-                            <div className="p-6">
-                              <h4 className="font-heading text-lg font-bold text-primary transition-colors group-hover:text-accent mb-2">
-                                {service.title}
-                              </h4>
-                              <p className="text-sm text-muted-foreground line-clamp-2">
-                                {service.description}
-                              </p>
-                            </div>
-                          </Link>
-                        ))}
+                      {/* Specific Services List (Right Side, Column 3) */}
+                      <div className="lg:col-span-5 p-10 bg-white flex flex-col justify-center">
+                        <div className="grid gap-4 sm:grid-cols-1 md:grid-cols-2 lg:grid-cols-1 xl:grid-cols-2">
+                          {category.services.map((service) => (
+                            <Link
+                              key={service.slug}
+                              href={`/services/${service.slug}`}
+                              className="group block overflow-hidden rounded-sm border border-black/5 bg-surface-soft transition-all hover:border-accent hover:bg-white hover:shadow-lg"
+                            >
+                              <div className="relative aspect-video overflow-hidden border-b border-black/5">
+                                <ServiceImage
+                                  src={service.image}
+                                  fallbackId={getCategoryPlaceholder(category.slug)}
+                                  alt={service.title}
+                                  fill
+                                  sizes="200px"
+                                  className="transition-transform duration-500 group-hover:scale-105"
+                                />
+                              </div>
+                              <div className="p-6">
+                                <h4 className="font-heading text-lg font-bold text-primary transition-colors group-hover:text-accent mb-2">
+                                  {service.title}
+                                </h4>
+                                <p className="text-sm text-muted-foreground line-clamp-2">
+                                  {service.description}
+                                </p>
+                              </div>
+                            </Link>
+                          ))}
+                        </div>
                       </div>
                     </div>
-                  </div>
-                </motion.div>
-              );
-            })}
-          </div>
+                  </motion.div>
+                );
+              })}
+            </div>
           )}
         </div>
       </section>
@@ -276,41 +276,37 @@ export function ServicesPage() {
                   );
                 })}
               </div>
-              
-              {/* Image moved here to fill the left empty space */}
-              <div className="relative aspect-16/10 overflow-hidden rounded-sm border border-black/5 shadow-lg mt-8 group">
-                <PlaceholderImage id="quality" alt="Quality standards" fill sizes="(max-width: 1024px) 50vw" />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-100 group-hover:opacity-0 transition-opacity duration-500" />
-              </div>
+
+
             </div>
 
             <div className="lg:col-span-7">
               <div className="grid sm:grid-cols-2 gap-6">
-              {Array.isArray(standards) && standards.map((standard, index) => {
-                const CardIcon = standardIcons[index] || ShieldCheck;
-                return (
-                  <motion.div
-                    key={index}
-                    initial={{ opacity: 0, x: 20 }}
-                    whileInView={{ opacity: 1, x: 0 }}
-                    viewport={{ once: true }}
-                    transition={{ duration: 0.5, delay: index * 0.1 }}
-                    className="group bg-white rounded-sm border border-black/5 p-8 shadow-sm hover:shadow-xl hover:border-accent transition-all flex flex-col justify-between"
-                  >
-                    <div>
-                      <div className="inline-flex h-12 w-12 items-center justify-center rounded-sm bg-primary/5 text-primary group-hover:bg-primary group-hover:text-white mb-6 transition-colors duration-300">
-                        <CardIcon className="h-6 w-6" />
+                {Array.isArray(standards) && standards.map((standard, index) => {
+                  const CardIcon = standardIcons[index] || ShieldCheck;
+                  return (
+                    <motion.div
+                      key={index}
+                      initial={{ opacity: 0, x: 20 }}
+                      whileInView={{ opacity: 1, x: 0 }}
+                      viewport={{ once: true }}
+                      transition={{ duration: 0.5, delay: index * 0.1 }}
+                      className="group bg-white rounded-sm border border-black/5 p-8 shadow-sm hover:shadow-xl hover:border-accent transition-all flex flex-col justify-between"
+                    >
+                      <div>
+                        <div className="inline-flex h-12 w-12 items-center justify-center rounded-sm bg-primary/5 text-primary group-hover:bg-primary group-hover:text-white mb-6 transition-colors duration-300">
+                          <CardIcon className="h-6 w-6" />
+                        </div>
+                        <h3 className="font-heading text-xl font-bold text-primary mb-4 group-hover:text-accent transition-colors">
+                          {standard.title}
+                        </h3>
+                        <p className="text-muted-foreground leading-relaxed text-sm">
+                          {standard.desc}
+                        </p>
                       </div>
-                      <h3 className="font-heading text-xl font-bold text-primary mb-4 group-hover:text-accent transition-colors">
-                        {standard.title}
-                      </h3>
-                      <p className="text-muted-foreground leading-relaxed text-sm">
-                        {standard.desc}
-                      </p>
-                    </div>
-                  </motion.div>
-                );
-              })}
+                    </motion.div>
+                  );
+                })}
               </div>
             </div>
           </div>
@@ -398,24 +394,24 @@ export function ServicesPage() {
       <section className="bg-primary py-20 lg:py-32 relative overflow-hidden">
         {/* Background Grid */}
         <div className="absolute inset-0 opacity-10 bg-[url('/grid-pattern.svg')] bg-center" />
-        
+
         {/* Animated Radar/Map UI Graphic */}
         <div className="absolute top-1/2 left-1/2 lg:left-3/4 -translate-y-1/2 -translate-x-1/2 w-[600px] h-[600px] md:w-[800px] md:h-[800px] pointer-events-none opacity-20">
           <div className="absolute inset-0 rounded-full border border-accent/30" />
           <div className="absolute inset-[15%] rounded-full border border-accent/20" />
           <div className="absolute inset-[30%] rounded-full border border-accent/40 border-dashed" />
           <div className="absolute inset-[45%] rounded-full border border-accent/20" />
-          
+
           {/* Radar Sweep Animation */}
           <motion.div
             animate={{ rotate: 360 }}
             transition={{ duration: 12, repeat: Infinity, ease: "linear" }}
             className="absolute inset-[15%] rounded-full border-t-2 border-r-2 border-accent shadow-[0_0_30px_var(--color-accent)] opacity-50"
           />
-          
+
           {/* Glowing Epicenter (Dammam HQ) */}
           <div className="absolute top-1/2 left-1/2 w-4 h-4 bg-accent rounded-full -translate-x-1/2 -translate-y-1/2 shadow-[0_0_20px_var(--color-accent)]" />
-          <motion.div 
+          <motion.div
             animate={{ scale: [1, 2, 3], opacity: [0.5, 0, 0] }}
             transition={{ duration: 2, repeat: Infinity }}
             className="absolute top-1/2 left-1/2 w-8 h-8 bg-accent rounded-full -translate-x-1/2 -translate-y-1/2"
@@ -430,7 +426,7 @@ export function ServicesPage() {
 
         <div className="container mx-auto px-4 relative z-10">
           <div className="grid lg:grid-cols-12 gap-16 items-center">
-            
+
             {/* Text Content (Left) */}
             <div className="lg:col-span-5 text-center lg:text-left">
               <Reveal direction="right">
@@ -455,7 +451,7 @@ export function ServicesPage() {
                   <Reveal key={city} direction="up" delay={index * 0.05}>
                     <div className="group relative overflow-hidden rounded-sm bg-white/5 backdrop-blur-md p-6 text-center border border-white/10 transition-all hover:-translate-y-1 hover:shadow-xl hover:border-accent cursor-default h-full flex flex-col items-center justify-center">
                       <div className="absolute top-0 right-0 p-2 opacity-0 group-hover:opacity-100 transition-opacity">
-                        <motion.div 
+                        <motion.div
                           animate={{ scale: [1, 1.5, 1] }}
                           transition={{ duration: 1.5, repeat: Infinity }}
                           className="w-2 h-2 rounded-full bg-accent"
@@ -484,7 +480,7 @@ export function ServicesPage() {
               <div className="absolute inset-0 bg-primary/85" />
               <div className="absolute -top-32 -right-32 w-96 h-96 bg-accent rounded-full mix-blend-screen filter blur-[120px] opacity-20" />
               <div className="absolute -bottom-32 -left-32 w-96 h-96 bg-blue-500 rounded-full mix-blend-screen filter blur-[120px] opacity-20" />
-              
+
               <h2 className="font-heading text-3xl font-bold text-white md:text-5xl mb-6 relative z-10">
                 Need Reliable Transport & Equipment Support?
               </h2>
