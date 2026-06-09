@@ -39,14 +39,9 @@ export async function AppHeader() {
               <span className="mt-0.5 flex h-7 w-7 items-center justify-center rounded-sm bg-accent/25 text-accent ring-1 ring-accent/35 transition group-hover:bg-accent/20">
                 <Phone className="h-3.5 w-3.5" aria-hidden strokeWidth={2} />
               </span>
-              <div className="flex flex-col leading-tight">
-                <a href={phoneToTelHref(th("phone"))} className="tracking-wide hover:text-white">
-                  {th("phone")}
-                </a>
-                <a href={phoneToTelHref(th("phoneSecondary"))} className="tracking-wide hover:text-white/95">
-                  {th("phoneSecondary")}
-                </a>
-              </div>
+              <a href={phoneToTelHref(th("phone"))} className="leading-tight tracking-wide hover:text-white">
+                {th("phone")}
+              </a>
             </div>
             <a href={`mailto:${th("email")}`} className="group hidden items-center gap-2 transition hover:text-white sm:flex">
               <span className="flex h-7 w-7 items-center justify-center rounded-sm bg-accent/25 text-accent ring-1 ring-accent/35 transition group-hover:bg-accent/20">

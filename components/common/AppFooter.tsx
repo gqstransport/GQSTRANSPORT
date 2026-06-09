@@ -138,20 +138,12 @@ export async function AppFooter() {
               </li>
               <li className="flex items-center gap-4 group">
                 <Phone className="h-5 w-5 shrink-0 text-accent group-hover:scale-110 transition-transform" />
-                <div className="flex flex-col gap-1.5">
-                  <a
-                    href={phoneToTelHref(t("header.phone"))}
-                    className="text-sm font-bold text-white/50 transition-colors group-hover:text-white"
-                  >
-                    {t("header.phone")}
-                  </a>
-                  <a
-                    href={phoneToTelHref(t("header.phoneSecondary"))}
-                    className="text-sm font-bold text-white/50 transition-colors group-hover:text-white"
-                  >
-                    {t("header.phoneSecondary")}
-                  </a>
-                </div>
+                <a
+                  href={phoneToTelHref(t("header.phone"))}
+                  className="text-sm font-bold text-white/50 transition-colors group-hover:text-white"
+                >
+                  {t("header.phone")}
+                </a>
               </li>
               <li className="flex items-center gap-4 group">
                 <Mail className="h-5 w-5 shrink-0 text-accent group-hover:scale-110 transition-transform" />

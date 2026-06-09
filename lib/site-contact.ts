@@ -1,6 +1,6 @@
 /** Site-wide phone — used in header, footer, WhatsApp, and contact sections */
-export const SITE_PHONE_DISPLAY = "+966 561811920";
-export const SITE_PHONE_WHATSAPP = "+966561811920";
+export const SITE_PHONE_DISPLAY = "+966 53 877 9007";
+export const SITE_PHONE_WHATSAPP = "+966538779007";
 
 /** Site-wide contact email */
 export const SITE_EMAIL = "trade@gqstransport.com";

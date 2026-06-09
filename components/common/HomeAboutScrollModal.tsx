@@ -128,8 +128,7 @@ export function HomeAboutScrollModal({ targetSectionId }: Props) {
                 <div className="rounded-xl border border-gray-100 bg-gray-50/50 p-4 transition-colors hover:bg-gray-50">
                   <p className="text-[10px] font-bold uppercase tracking-[0.2em] text-gray-400">Contact</p>
                   <div className="mt-2 space-y-1">
-                    <p className="text-xs sm:text-sm font-bold text-primary">+966 561811920</p>
-                    <p className="text-xs sm:text-sm font-bold text-primary">+971 544322076</p>
+                    <p className="text-xs sm:text-sm font-bold text-primary">+966 53 877 9007</p>
                     <p className="text-xs sm:text-sm font-medium text-primary">trade@gqstransport.com</p>
                   </div>
                 </div>
