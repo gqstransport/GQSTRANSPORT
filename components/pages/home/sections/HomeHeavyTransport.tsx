@@ -47,9 +47,9 @@ export async function HomeHeavyTransport() {
           </div>
 
           <Reveal direction="right" delay={0.3}>
-            <div className="hidden lg:block relative w-full max-w-md ml-auto mt-10 lg:mt-0">
+            <div className="hidden lg:block relative w-full max-w-lg ml-auto mt-10 lg:-mt-4">
               <div className="absolute -inset-4 bg-accent/20 rounded-sm blur-2xl"></div>
-              <div className="relative h-80 w-full rounded-sm overflow-hidden shadow-2xl border-4 border-white">
+              <div className="relative h-[400px] w-full rounded-sm overflow-hidden shadow-2xl border-4 border-white">
                 <Image
                   src="/assets/images/svc_heavy_transport.png"
                   alt="Heavy Transport Services"

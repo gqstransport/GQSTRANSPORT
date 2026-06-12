@@ -5,7 +5,7 @@
     "categorySlug": "heavy-transport",
     "title": "Flatbed Trailer Rental",
     "description": "Reliable flatbed trailer rental services for transporting steel, construction materials, and standard cargo across Saudi Arabia.",
-    "image": "/assets/images/fleet_flatbed.png",
+    "image": "/assets/images/services/flatbed_trailer.png",
     "overview": "GQS provides high-capacity flatbed trailers equipped for a variety of industrial loads. Perfect for construction materials, pipes, and general freight, ensuring safe and timely deliveries.",
     "applications": [
       "Construction material transport",
@@ -56,7 +56,7 @@
     "categorySlug": "heavy-transport",
     "title": "Lowbed Trailer Rental",
     "description": "Specialized lowbed trailer solutions for oversized machinery and tall industrial equipment transport.",
-    "image": "/assets/images/fleet_lowbed.png",
+    "image": "/assets/images/services/lowbed_trailer.png",
     "overview": "Designed for tall, heavy, and oversized machinery, our lowbed trailers provide safe clearance and robust transport for excavators, cranes, and large plant modules.",
     "applications": [
       "Excavator & Dozer transport",
@@ -103,7 +103,7 @@
     "categorySlug": "heavy-transport",
     "title": "Heavy Cargo Transportation",
     "description": "Multi-axle transport solutions designed for moving exceptionally heavy and oversized industrial cargo.",
-    "image": "/assets/images/fleet_heavy_cargo.png",
+    "image": "/assets/images/services/heavy_cargo_truck.png",
     "overview": "Our heavy cargo transportation services utilize high-tonnage multi-axle systems to transport oversized pressure vessels and heavy structural components safely and efficiently.",
     "applications": [
       "Refinery pressure vessels",
@@ -150,7 +150,7 @@
     "categorySlug": "heavy-transport",
     "title": "Oversized Cargo Movement",
     "description": "Expert coordination and transport of out-of-gauge (OOG) and oversized cargo for industrial projects.",
-    "image": "/assets/images/multi_axle_trailer_1779372858200.png",
+    "image": "/assets/images/services/oversized_cargo.png",
     "overview": "Handling oversized cargo requires precision. We provide end-to-end logistics, including route planning, escort coordination, and specialized equipment to ensure safe delivery.",
     "applications": [
       "Wind turbine components",
@@ -197,7 +197,7 @@
     "categorySlug": "heavy-transport",
     "title": "Cross-Border GCC Transport",
     "description": "Seamless international freight and heavy cargo transportation across the GCC region.",
-    "image": "/assets/images/heavy_commercial_vehicle_1779372943837.png",
+    "image": "/assets/images/services/cross_border_truck.png",
     "overview": "We facilitate smooth cross-border logistics across Saudi Arabia, UAE, Bahrain, Kuwait, and Oman, managing customs clearance and secure transport for all cargo types.",
     "applications": [
       "International plant relocation",
@@ -242,7 +242,7 @@
     "categorySlug": "heavy-transport",
     "title": "Industrial Equipment Transportation",
     "description": "Dedicated transport services for industrial machinery, transformers, and manufacturing equipment.",
-    "image": "/assets/images/semi_low_bed_trailer_1779372878042.png",
+    "image": "/assets/images/services/industrial_equipment.png",
     "overview": "Safely moving sensitive and heavy industrial equipment. We utilize air-ride suspensions and specialized trailers to protect high-value assets during transit.",
     "applications": [
       "Transformer transport",
@@ -289,7 +289,7 @@
     "categorySlug": "heavy-transport",
     "title": "Project Cargo Handling",
     "description": "Comprehensive management and transportation of large-scale project cargo.",
-    "image": "/assets/images/project_logistics_barge_1779372987721.png",
+    "image": "/assets/images/services/project_cargo.png",
     "overview": "For massive industrial projects, we manage the entire cargo lifecycle—from vessel discharge at the port to final site installation, ensuring seamless project flow.",
     "applications": [
       "Mega-project logistics",
@@ -334,7 +334,7 @@
     "categorySlug": "heavy-transport",
     "title": "Port to Site Transportation",
     "description": "Efficient port clearance and direct-to-site transportation for imported industrial goods.",
-    "image": "/assets/images/fleet_flatbed.png",
+    "image": "/assets/images/services/port_to_site.png",
     "overview": "Streamlining your supply chain by moving goods directly from major Saudi ports (Dammam, Jeddah, Jubail) to your project site without unnecessary delays.",
     "applications": [
       "Imported machinery delivery",
@@ -381,7 +381,7 @@
     "categorySlug": "heavy-machinery-rental",
     "title": "Excavator Rental",
     "description": "High-performance tracked and wheeled excavators available for earthworks and trenching.",
-    "image": "/assets/images/fleet_excavator.png",
+    "image": "/assets/images/services/excavator_rental.png",
     "overview": "Our modern excavator fleet offers various sizes and attachments, providing the power and precision needed for major earthmoving and site preparation operations.",
     "applications": [
       "Earthmoving",
@@ -432,7 +432,7 @@
     "categorySlug": "heavy-machinery-rental",
     "title": "Crane Rental",
     "description": "Mobile and crawler cranes with certified operators for safe industrial lifting.",
-    "image": "/assets/images/fleet_crane.png",
+    "image": "/assets/images/services/crane_rental.png",
     "overview": "Safe and efficient lifting solutions. We provide comprehensive lift planning, risk assessments, and highly certified equipment for complex industrial lifts.",
     "applications": [
       "Industrial lifting",
@@ -481,7 +481,7 @@
     "categorySlug": "heavy-machinery-rental",
     "title": "Wheel Loader Rental",
     "description": "High-capacity wheel loaders for bulk material handling and site logistics.",
-    "image": "/assets/images/fleet_wheel_loader.png",
+    "image": "/assets/images/services/wheel_loader.png",
     "overview": "Advanced, fuel-efficient wheel loaders designed for aggregate handling and industrial site support, maximizing productivity on your work site.",
     "applications": [
       "Aggregate material loading",
@@ -528,7 +528,7 @@
     "categorySlug": "heavy-machinery-rental",
     "title": "Forklift Rental",
     "description": "Diesel and electric industrial forklifts for warehouse and cargo handling.",
-    "image": "/assets/images/fleet_forklift.png",
+    "image": "/assets/images/services/forklift_rental.png",
     "overview": "Robust forklift rental options with varying mast heights to support warehouse operations, factory logistics, and port side-handling.",
     "applications": [
       "Warehouse pallet movement",
