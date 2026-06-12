@@ -33,7 +33,7 @@ export async function HomeHeavyTransport() {
                 <div className="h-1.5 w-24 bg-accent" />
               </div>
             </Reveal>
-            
+
             <Reveal direction="left" delay={0.2}>
               <div className="space-y-4">
                 <p className="text-2xl font-bold text-primary italic">
@@ -45,10 +45,28 @@ export async function HomeHeavyTransport() {
               </div>
             </Reveal>
           </div>
-          
+
           <Reveal direction="right" delay={0.3}>
-            <div className="hidden lg:block h-32 w-32 border-8 border-surface-soft rounded-sm flex items-center justify-center">
-               <Truck className="h-16 w-16 text-surface-soft" />
+            <div className="hidden lg:block relative w-full max-w-md ml-auto mt-10 lg:mt-0">
+              <div className="absolute -inset-4 bg-accent/20 rounded-sm blur-2xl"></div>
+              <div className="relative h-80 w-full rounded-sm overflow-hidden shadow-2xl border-4 border-white">
+                <Image
+                  src="/assets/images/svc_heavy_transport.png"
+                  alt="Heavy Transport Services"
+                  fill
+                  className="object-cover transition-transform duration-700 hover:scale-105"
+                />
+                <div className="absolute inset-0 bg-primary/10 mix-blend-multiply"></div>
+              </div>
+              <div className="absolute -bottom-8 -left-8 bg-white p-6 rounded-sm shadow-xl border border-black/5 flex items-center gap-5 hover:-translate-y-1 transition-transform duration-300">
+                <div className="bg-primary/5 p-4 rounded-sm flex items-center justify-center">
+                  <ShieldCheck className="h-8 w-8 text-accent" />
+                </div>
+                <div>
+                  <p className="text-sm text-gray-500 font-bold uppercase tracking-wider mb-1">Trusted Partner</p>
+
+                </div>
+              </div>
             </div>
           </Reveal>
         </div>
@@ -61,15 +79,15 @@ export async function HomeHeavyTransport() {
                 <StaggerItem key={key}>
                   <div className="group h-[380px] border border-border rounded-sm transition-all duration-500 hover:shadow-2xl hover:-translate-y-2 flex flex-col relative overflow-hidden">
                     <div className="absolute inset-0 z-0 bg-primary">
-                       <Image 
-                         src={solutionImages[key]} 
-                         alt={t(`items.${key}.title`)} 
-                         fill 
-                         className="object-cover transition-transform duration-700 group-hover:scale-110 opacity-30 group-hover:opacity-100" 
-                       />
-                       <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/80 to-transparent group-hover:from-primary/90 group-hover:via-primary/40 group-hover:to-transparent transition-colors duration-500" />
+                      <Image
+                        src={solutionImages[key]}
+                        alt={t(`items.${key}.title`)}
+                        fill
+                        className="object-cover transition-transform duration-700 group-hover:scale-110 opacity-30 group-hover:opacity-100"
+                      />
+                      <div className="absolute inset-0 bg-gradient-to-t from-primary via-primary/80 to-transparent group-hover:from-primary/90 group-hover:via-primary/40 group-hover:to-transparent transition-colors duration-500" />
                     </div>
-                    
+
                     <div className="relative z-10 flex flex-col h-full p-10">
                       <div className="mb-auto inline-flex h-16 w-16 items-center justify-center rounded-sm bg-accent text-primary shadow-sm group-hover:rotate-6 transition-transform duration-500">
                         <Icon className="h-8 w-8" />

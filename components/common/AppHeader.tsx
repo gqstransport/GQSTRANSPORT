@@ -35,8 +35,8 @@ export async function AppHeader() {
       <div className="border-b border-white/10 bg-topbar text-white">
         <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-x-6 gap-y-2 px-4 py-2.5 sm:px-6 lg:px-8">
           <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[11px] font-medium text-white/85">
-            <div className="group flex items-start gap-2 transition hover:text-white">
-              <span className="mt-0.5 flex h-7 w-7 items-center justify-center rounded-sm bg-accent/25 text-accent ring-1 ring-accent/35 transition group-hover:bg-accent/20">
+            <div className="group flex items-center gap-2 transition hover:text-white">
+              <span className="flex h-7 w-7 items-center justify-center rounded-sm bg-accent/25 text-accent ring-1 ring-accent/35 transition group-hover:bg-accent/20">
                 <Phone className="h-3.5 w-3.5" aria-hidden strokeWidth={2} />
               </span>
               <a href={phoneToTelHref(th("phone"))} className="leading-tight tracking-wide hover:text-white">
